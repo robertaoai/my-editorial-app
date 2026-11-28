@@ -4907,3 +4907,16 @@ B-162 stays Open and Gate 2 stays unclaimed. P1, the prerequisite, 2a, 2b and ev
 |---|---|---|
 | D-487 recording, reviews, delivery and readback | Recorded (observed) | Complete. An independent lane reads this receipt commit back. |
 | P1, prerequisite, 2a, 2b and other filings | Defer | Their existing release checkpoints. |
+
+## Lane A tracking - Task 2 answer and `D-479` correction units (2026-11-23)
+
+**Owner:** Lane A. **Basis:** `30db8d51140c0e46700f96bb9f018e6e40b93cbc`. **GitHub tracking:** https://github.com/robertaoai/my-editorial-app/issues/1#issuecomment-7108318703. This section tracks work only; each full answer, patch, trace and evidence record stays in its own Git record. Lane B records its Level 1 result, and Lane C its Level 2 result, in their own sections, each naming the exact reviewed commit. B-162 stays **Open**.
+
+| Item | Lane A disposition | Authoritative locator | Correction commit | Owner and return condition |
+|---|---|---|---|---|
+| Task 2 answer r5 (G1-G10, trace, DoR/DoD, G10 map) | Proposed | `docs/handoff/artifacts/B-162/task2-v1-sm05/r5/answer-r5.md` at `4d0a64db622601e91ac7bf5cabf50dbd9a0b6d5f`, SHA-256 `0c3aa01a288d162f22c2beb5a362402f539bb23d673c66660525e32201b50768`; `docs/handoff/artifacts/B-162/task2-v1-sm05/r5/trace-r5.md`, SHA-256 `8581f5ff246c12964ff95eec561909933d49109d7d8882f9e8bcdfcd33c4820b`; `docs/handoff/artifacts/B-162/task2-v1-sm05/r5/dor-dod-r5.md`, SHA-256 `b48a6d62db8a6fec78e03f912f406607ac2e0ae1d6abe86a4432896157f65547`; folder `docs/handoff/artifacts/B-162/task2-v1-sm05/r5/SHA256SUMS`, SHA-256 `433fa99cfe0b21694a191cb00871bdd5235a62ac356da26a5529874e94cead7f` | `4d0a64db622601e91ac7bf5cabf50dbd9a0b6d5f` | Lane B L1, then Lane C L2, on the exact files; the Judge accepts Task 2 |
+| Evidence custody (`d479-r7-stop3`) | Delivered at `4d0a64db622601e91ac7bf5cabf50dbd9a0b6d5f` | `docs/handoff/artifacts/B-162/d479-r7-stop3/SHA256SUMS` at `4d0a64db622601e91ac7bf5cabf50dbd9a0b6d5f`, with the SHA-256 the backup release binds; Lane B clean-retrieval evidence: `C:/CoWork/outputs/P1-Lane-B-readback-4d0a64d/READBACK.json`, 65,550 bytes, SHA-256 `752f01044342f204c432d50b88c1154d04b58257827523bc2e6b59a442d3e0c0`, Lane B (Codex), completed 2026-11-28T09:18:49.201Z, Match for all 136 paths and 2,618,029 bytes | `4d0a64db622601e91ac7bf5cabf50dbd9a0b6d5f` | Lane B: attributed retrieval receipt, filed after this section under its own release |
+| G10 blockers | Classified | `docs/handoff/artifacts/B-162/task2-v1-sm05/r5/g10-map-r5.md` at `4d0a64db622601e91ac7bf5cabf50dbd9a0b6d5f`, SHA-256 `b045fa91cd63d3690783a52f5fa57ac35396f7b1d249a18a5f4bc1599f7fb793` | - | Lane A; Judge: Q10, the Q2 act and the `B-158` O5 act |
+| Prerequisite, `2a`, `2b` | Candidates | Prerequisite diff SHA-256 `8521bd8ef288a71532dabb1df36ec730152294f2f96d27045c298287bb2bafb3`; `2a` and `2b` bytes bound at each release | Pending | Lane A: reviewed exact commits; `2a` and `2b` adjacent |
+| Lane B Task 2 evidence | Pending Lane B filing | Codex rollout `01a206f6-739a-7dd1-80cd-fa58bf4501c0`, line 525, section SHA-256 `040aba984d250c77d1633c1aef99cb2437f74a817b156f3e0b316c800c92f042` | - | Lane B, under its own release |
+| Lane B inputs | Open | `answer-r5.md` rows G4, G6, G7, G8 and G9 | - | Lane B: xDD designs, G6 design and feasibility, G7 mechanisms, G8 locators, G9 estimate |
