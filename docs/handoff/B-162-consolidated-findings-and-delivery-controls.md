@@ -4920,3 +4920,34 @@ B-162 stays Open and Gate 2 stays unclaimed. P1, the prerequisite, 2a, 2b and ev
 | Prerequisite, `2a`, `2b` | Candidates | Prerequisite diff SHA-256 `8521bd8ef288a71532dabb1df36ec730152294f2f96d27045c298287bb2bafb3`; `2a` and `2b` bytes bound at each release | Pending | Lane A: reviewed exact commits; `2a` and `2b` adjacent |
 | Lane B Task 2 evidence | Pending Lane B filing | Codex rollout `01a206f6-739a-7dd1-80cd-fa58bf4501c0`, line 525, section SHA-256 `040aba984d250c77d1633c1aef99cb2437f74a817b156f3e0b316c800c92f042` | - | Lane B, under its own release |
 | Lane B inputs | Open | `answer-r5.md` rows G4, G6, G7, G8 and G9 | - | Lane B: xDD designs, G6 design and feasibility, G7 mechanisms, G8 locators, G9 estimate |
+
+## Lane B attributed P1 retrieval receipt (2026-11-28)
+
+Lane B (Codex) independently retrieved P1 from `origin/features/feature-V1-SM05` using a fresh strict-SSH fetch into an isolated Git object store. The remote tip before and after the fetch was `4d0a64db622601e91ac7bf5cabf50dbd9a0b6d5f`. Its sole parent was `2a51180af3fd5d813a1a9f3239cb50d373facd57` and its tree was `55051dccf837ab146ec01797a00965d17690f4e1`.
+
+**Verdict — Match.** The P1 commit added exactly the pinned set of 136 paths. All 136 raw blobs matched the map's per-path byte counts and SHA-256s, totaling 2,618,029 bytes with zero mismatches. The original Lane B return was recorded in Codex rollout `01a21e56-6d9a-7cb0-9e59-9f5681b15229`, line 4058. The readback finished at `2026-11-28T09:18:49.201Z`.
+
+| Evidence | Bytes | SHA-256 |
+|---|---:|---|
+| `C:/CoWork/outputs/P1-release-candidate-2a51180/p1-inventory-136.json` | 57,301 | `aa9894f2debbaa16509a2d563939864f825c79b5dd2bf0312464c841c42b777f` |
+| `C:/CoWork/outputs/P1-Lane-B-readback-4d0a64d/READBACK.json` | 65,550 | `752f01044342f204c432d50b88c1154d04b58257827523bc2e6b59a442d3e0c0` |
+| `C:/CoWork/outputs/P1-delivery-4d0a64d/SHA256SUMS` | 398 | `a416be8d1692700d9b25c5eeb64bd1b362c29d8c7fd1e7a8afd668cc2fa10cb9` |
+
+The pre-T1-r5 chat return reported the 136-path Match. Lane B verified the manifest dispositions below after T1-r5 was filed locally, using the same isolated P1 fetch.
+
+| P1 manifest | Disposition | Bytes | SHA-256 |
+|---|---|---:|---|
+| `docs/handoff/artifacts/B-162/d479-r7-stop3/SHA256SUMS` | Top-level, 130/130 entries matched | 14138 | `96d18f918cff87cf5644a7b855eab84a9986ab3081e1dbb4f64032e871d5d1ad` |
+| `docs/handoff/artifacts/B-162/task2-v1-sm05/r5/SHA256SUMS` | Top-level, 4/4 entries matched | 317 | `433fa99cfe0b21694a191cb00871bdd5235a62ac356da26a5529874e94cead7f` |
+| `docs/handoff/artifacts/B-162/d479-r7-stop3/rev2-execution-E/SHA256-MANIFEST.txt` | Sealed, 35/37 entries matched and 2 approved pins-only omissions | 3722 | `8b3799d802b69a58ba08bae0f7009b53a20838692b981a03673edb016ce4c351` |
+| `docs/handoff/artifacts/B-162/d479-r7-stop3/r1-append/SHA256SUMS` | Sealed, 9/10 entries matched and 1 approved pins-only omissions | 942 | `8151d6b190f8c0ce07751aadcd7af7f3383ba1dcfab8a162dbc1412def1fd444` |
+
+The three transcript copies are absent from the P1 tree under the Judge's BK-2 to BK-4 pins-only selection (Claude session `3f63f9ba-04cd-4cbf-82b6-5a05f708987a`, line 727). Their sealed manifest entries are preserved. The delivered `docs/handoff/artifacts/B-162/d479-r7-stop3/transcript-pins.md` binds their original record locators and pins. It is 1,203 bytes with SHA-256 `f4f3b50075548cfb67bb19f6bea0320c4d103551b9ee3a70f409754e900ad995`.
+
+| Omitted path relative to `docs/handoff/artifacts/B-162/d479-r7-stop3/` | Bytes | SHA-256 |
+|---|---:|---|
+| `rev2-execution-E/authority/gate-answers-783.jsonl` | 7945 | `2a911a432dcb9a1848705ada64e08291ae7504bc2bcb9ed4988025e070f3f7c3` |
+| `rev2-execution-E/authority/issuance-658.jsonl` | 7062 | `08655c21d7add58639ee0a634deefd818793248a02398f3de07ef0653658f976` |
+| `r1-append/authority/disposition-1925.jsonl` | 11010 | `021f5b747cc77971d0d88ad8fb2232bbff93732c1dc6a17a96d1e5903fac3ca2` |
+
+This receipt follows the T1-r5 append filed locally at `0521ff6348aacb4d7c03f6f3baa943aa65ff0bc6`. B-162 remains Open and Gate 2 remains unclaimed.
