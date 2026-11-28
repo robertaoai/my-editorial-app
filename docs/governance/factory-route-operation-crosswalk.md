@@ -250,6 +250,9 @@ identity is the `V1-SM05`/`V1-SM06` slot assignment (`B117-R6`/similar correctio
    business/technical namespace map. This does **not** collapse the source multi-`R` row, and does
    **not** change §4 item 1's standing "not individually decided" row-shape note — it is a separate,
    decided selection rule that consumes that preserved shape, route by route.
+
+   *Slot note `[V1]`, `D-479` item 6: the `V1-SM05`/`V1-SM06` slot assignment cited in the §4.1 introduction and the `V1-SM05` route sentence in item 1 keep their dated 2026-09-17 meaning, the former `FR-15` packet, now `V1-SM07`. The live `V1-SM05` pipeline is on `ROUTE-PROD-1` under `D-479` item 5. The `D-233` actor and operation rules keep their stated scope.*
+
 2. **`OP-DRAFT` accountability (decided, source unchanged).** §4 item 2's `A = unknown` **stands as
    the source fact** — no automatic route inheritance. **Separately, the Chief Editor supplied
    `ROLE-CHIEF-EDITORIAL-DESK` as the application-level default `A`** for `OP-DRAFT` at business

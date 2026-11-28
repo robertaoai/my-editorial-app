@@ -89,15 +89,19 @@
 | `docs/v1/work-packets/SETUP-SPIKE-000/S2.md` | `D-240` — sprint MMF checklist | ✅ **Created 2026-09-17** |
 | `docs/v1/work-packets/SETUP-SPIKE-000/S3.md` | `D-240` — sprint MMF checklist | ✅ **Created 2026-09-17** |
 | `docs/v1/work-packets/SETUP-SPIKE-000/S4.md` | `D-240` — sprint MMF checklist | ✅ **Created 2026-09-17** |
-| `docs/v1/work-packets/V1/V1-SM05.md` | `D-240` — MMF checklist, `MMF-V1-CORE` | ✅ **Created 2026-09-17** |
-| `docs/v1/work-packets/V1/V1-SM06.md` | `D-240` — MMF checklist, `MMF-V1-USABLE` | ✅ **Created 2026-09-17** |
+| `docs/v1/work-packets/V1/V1-SM07.md` | `D-240` — MMF checklist, `MMF-V1-CORE`; moved from `V1-SM05.md` by `D-479` item 6 | ✅ **Created 2026-09-17**; moved 2026-11-29 |
+| `docs/v1/work-packets/V1/V1-SM05.md` | `D-479` item 12: MMF checklist, `MMF-V1-PIPELINE` | ✅ **Created 2026-11-29** |
+| `docs/v1/work-packets/V1/V1-SM06.md` | `D-240` — MMF checklist; re-scoped to `MMF-V1-PUBLISH` by `D-479` item 6 (`MMF-V1-USABLE` retired) | ✅ **Created 2026-09-17**; re-scoped 2026-11-29 |
+| `docs/v1/work-packets/V1/V1-SM08.md` | `D-479` item 6 — planned enabler work packet for `ENB-V1-RELEASE`; receives `SM06-P3-01`–`06` (item 8) | ⏳ **Planned — not created** |
+| `docs/v1/work-packets/V1/V1-SM09.md` | `D-479` item 6 — planned IP iteration work packet (no MMF, no feature DoD) | ⏳ **Planned — not created** |
+| `supabase/migrations/` — new migration replacing the current-order executor rows of `0002`'s `allowed_transitions` | `D-479` item 5 — Lane B work, named by the `V1-SM05` work order; `0001` and `0002` are not edited | ⏳ **Planned — not created** |
 | `docs/graph-fragments/restore-docs-layer.js` | `D-246` — replays docs-layer nodes by id from a dated graph backup after a rebuild dropped them; overwrites nothing | ✅ **Created 2026-09-20** |
 | `docs/graph-fragments/frag137.json` | `D-246` — curated nodes for documents and decisions created after the last backup (work packets, SPECS index files, `D-242`–`D-246`) | ✅ **Created 2026-09-20** |
 | `docs/graph-fragments/frag138.json` | `D-247`–`D-251` — curated nodes for the five decisions, and corrected descriptions for `FR-09`, `FR-10` and `D-244` | ✅ **Created 2026-09-21** |
 | `.github/PULL_REQUEST_TEMPLATE/v1-mmf.md` | `D-245` — reusable one-MMF pull-request template; selects nothing, grants no authority | ✅ **Created 2026-09-20** |
 | `.github/ISSUE_TEMPLATE/v1-mmf.md` | `D-259` — post-DoR Issue template for one V1 MMF; records a complete DoR, never creates one (`D-254`); grants no authority | ✅ **Created 2026-09-24** |
 | `scripts/jev/lib.mjs`, `scripts/jev/jev.mjs`, `scripts/jev/selftest.mjs` | `D-259` — Jev System One, two-checkpoint evidence evaluator (`SPECS-VERIFICATION-APPARATUS.md` §18.2); outside `bun run check`; `bun run jev` / `bun run jev:selftest` | ✅ **Created 2026-09-24.** Self-test runs in throwaway temp repositories; every negative fixture fires its named rule |
-| `scripts/jev/manifests/V1-SM05.json` | `D-259` — `V1-SM05` scope manifest: DoR rows and row-hash-pinned behaviours | ✅ **Created 2026-09-24**; re-pinned by `D-260` to the Option A scope (held `T5`/`T6` rows out, `FN-GATES` §4.4 scenarios in) |
+| `scripts/jev/manifests/V1-SM07.json` | `D-259` — `V1-SM07` (formerly `V1-SM05`) scope manifest: DoR rows and row-hash-pinned behaviours; moved by `D-479` item 6 on 2026-11-29 | ✅ **Created 2026-09-24**; re-pinned by `D-260` to the Option A scope (held `T5`/`T6` rows out, `FN-GATES` §4.4 scenarios in) |
 | `docs/v1/work-packets/V1/receipts/` | `D-259` — Jev readiness receipts for V1 packets; evidence only | ✅ **Created 2026-09-24** with `V1-SM05-jev-readiness.json` — first receipt `fail` (the `AC-05a`/`AC-06a` scope finding, kept in git history at `e805fb9`); **replaced 2026-09-24 by a passing receipt after `D-260`**, same path |
 | `docs/handoff/artifacts/B-131/System_Encyclopedia_V15.txt` | `D-259`, `B-131` — Chief Editor-supplied export of hosted Encyclopedia v15; SHA-256 `bc97bebac0f3ac2d3f3d8fed32c3a9cb93684b60f829fee3604b08faf34ace9f`, matching `B-131` | ✅ **Added 2026-09-24.** Evidence attachment, not an entry — same treatment as `artifacts/B-119/` |
 | `docs/graph-fragments/frag139.json` | `D-264` — curated nodes for `D-264`, the v1 template, `SV-001`, `SV-002` and the `SV2-U03` evaluation | ✅ **Created 2026-09-25** |
@@ -597,6 +601,13 @@ README. Every file keeps its inventory row and status.
 
 **`D-436` (2026-10-13) — no file added or retired, stated explicitly.** One sentence in
 `FN-MULTI-LANE-AI-GOVERNANCE.md` changes in place; the file keeps its inventory row and status.
+
+**`D-479` (decided 2026-11-07) — files moved, added, re-scoped and planned.** Commit 2a, 2026-11-29:
+`docs/v1/work-packets/V1/V1-SM05.md` moves to `V1-SM07.md`, and `scripts/jev/manifests/V1-SM05.json` moves to
+`V1-SM07.json`, with the `FR-15` scope and the `BLOCKED` status. Their rows keep their `D-240`/`D-259` provenance and
+creation dates. A new `V1-SM05.md` is created for `MMF-V1-PIPELINE` (item 12). `V1-SM06.md` is re-scoped to
+`MMF-V1-PUBLISH`. `V1-SM08.md`, `V1-SM09.md` and the Lane B executor migration are planned, not created. The receipt
+`V1-SM05-jev-readiness.json` keeps its name as dated evidence.
 
 ## Temporary / Draft Artifacts
 

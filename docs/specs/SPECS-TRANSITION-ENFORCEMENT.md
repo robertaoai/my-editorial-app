@@ -237,3 +237,5 @@ Every criterion tested **with the anon key**, because that is the threat model (
 ## 10. Scope limits `[V1]`
 
 Closes no Open Decision. **Authorizes no code, schema, migration, or deployment.** Names no field. *Corrected 2026-10-15 (`D-438`, B-136 IR-3): this sentence earlier read "`Q11` is open and irreversible after S1". `Q11` is decided: `D-97` fixed the three-value shape, `D-111` the name `line_separation_status`, `D-112` aligned `G-02` (Register `G16`, `G64`). The decided name stays irreversible after S1. This note admits no transition execution into `V1-SM05` and authorizes no schema work.* Specifies enforcement mechanism only; the column set that enforcement reads is `G16`'s, resolved in the same S1 pass.
+
+*Slot note `[V1]`, `D-479` item 6: `V1-SM05` in the 2026-10-15 note above denotes the `FR-15` slice, now `V1-SM07`. `D-479` item 5 selects the pipeline transition contract for `ROUTE-PROD-1`. Execution requires its own work order.*

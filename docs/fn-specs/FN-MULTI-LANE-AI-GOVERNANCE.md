@@ -278,7 +278,8 @@ Named `AIG-NN.Cn` (registered in `Modular_PRD.md` §0.5). They are Project gover
 ## 10. Scope limits `[V1]`
 
 No rule file, skill, template, check or application file changes under this file. It authorizes no loader run, trial,
-refactor, lane transition or `V1-SM05` selection; those remain `SV-002` units and Judge acts.
+refactor, lane transition or `V1-SM07` (`MMF-V1-CORE`, formerly `V1-SM05`) selection; those remain `SV-002` units and Judge acts.
+Pipeline `V1-SM05` selection requires a separate Judge act.
 
 ## 11. xDD commit-and-push units `[V1]` — `D-443`
 

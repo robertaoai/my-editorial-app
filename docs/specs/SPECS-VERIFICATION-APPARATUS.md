@@ -545,6 +545,8 @@ lane, accept a DoD or authorize a merge. A readiness receipt is never reused as 
 **Definition of done (this apparatus).** Both modes run; the self-test's positive fixtures pass and
 every negative fixture fires its named rule; the `V1-SM05` manifest is pinned. **Met 2026-09-24.**
 
+*Slot note `[V1]`, `D-479` item 6: the manifest pinned here moves with the `FR-15` packet to `scripts/jev/manifests/V1-SM07.json`. The 2026-09-24 result keeps its dated scope.*
+
 ### 18.3 Customer-acceptance harness — contract only `[V1]`
 
 **Path:** `scripts/acceptance/` — **not built.** Lane A writes and runs it only in a later `Active`

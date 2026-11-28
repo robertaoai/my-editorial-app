@@ -6,6 +6,7 @@
 // useless as one that fails on nothing.
 
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { fixture, read, write, withRetry, TRANSIENT_CODES, existsSync, rmSync, mkdirSync, runCheck, snapshot } from "./harness.mjs";
 import { join, resolve } from "node:path";
 import { readdirSync, readFileSync, rmdirSync, writeFileSync, symlinkSync, lstatSync, unlinkSync, renameSync, linkSync } from "node:fs";
@@ -1901,12 +1902,152 @@ export async function gate2Mode(results) {
   const tr = (rows) => ({ derivedAt: "aa21f55", claim: "no", rows });
   const live = (pairs) => new Map(pairs);
   const n = (r) => r.findings.length;
+  // B-162 W06 helpers. The strings below are the exact reasons the checker returns.
+  const CORE_REASON = "`V1-SM07` no longer reads BLOCKED";
+  const TRACKER_REASON = '§2.3.1 reads "claimed: at `abc1234`"';
+  const W06_VALID = "**Status:** **Current, a (`D-1`): `BLOCKED — x`** *Earlier, b (`D-2`): `BLOCKED — y`*\n\n";
+  const W06_DATED_ONLY = "**Status:** Not started. *Earlier, b (`D-2`): `BLOCKED — y`*\n\n";
+  const pr = (text, claim = "no") => {
+    const b = sm05Blocked(text);
+    return `${b} | ${gate2Claimed({ ...tr([]), claim }, b)}`;
+  };
+  // B-162 W06 (P2/c3) boundary pair. Identical dated text; only the current marker's closing backtick differs.
+  // In the incomplete literal, the dated clause's backtick is followed by `**` and must not close the current span.
+  const W06_PAIR_INCOMPLETE = "**Status:** **Current, a: `BLOCKED — x** *Earlier: `**archived status**`*";
+  const W06_PAIR_WELLFORMED = "**Status:** **Current, a: `BLOCKED — x`** *Earlier: `**archived status**`*";
+  const pairDated = (t) => Buffer.from(t.slice(t.indexOf(" *Earlier:")), "utf8");
+  // B-162 W06 (P2/c4) label-boundary pairs (critic N1). Each incomplete marker has no colon or backtick of its own,
+  // so its label must not run past its own `**` into the following clause. Each control has byte-identical dated text.
+  const N1A_INCOMPLETE = "**Status:** **Current, a BLOCKED — x** **Earlier: `BLOCKED — y`**";
+  const N1A_CONTROL = "**Status:** **Current, a: `BLOCKED — x`** **Earlier: `BLOCKED — y`**";
+  const N1A_DATED = " **Earlier: `BLOCKED — y`**";
+  const N1B_INCOMPLETE = "**Status:** **Current, a — x** *Earlier: `BLOCKED — y`**";
+  const N1B_CONTROL = "**Status:** **Current, a: `BLOCKED — x`** *Earlier: `BLOCKED — y`**";
+  const N1B_DATED = " *Earlier: `BLOCKED — y`**";
+  // B-162 W06 (P2/c5): Lane B receipt B-162-W06-c4-LB-2026-11-27 supplemental input. A complete marker whose STATUS
+  // holds one literal LF and no asterisk or backtick, so only the STATUS line-break exclusion can make it fail closed.
+  const N3_LF_ONLY = "**Status:** **Current, a: `BLOCKED \u2014 x\ncontinues`**";
+  const N3_LF_ONLY_SHA256 = "ea7539868505f2ce8e3ff5530920e6347e800f2db91dc6fdc8f1a0407905b085";
+  const sameDated = (a, b, dated) => a.endsWith(dated) && b.endsWith(dated) && Buffer.from(a.slice(a.length - dated.length), "utf8").equals(Buffer.from(b.slice(b.length - dated.length), "utf8"));
+  // The one complete current span of the CORE packet, captured as prefix, token and the rest of the span.
+  // STATUS is bounded exactly as `sm05Blocked` bounds it: no backtick, asterisk or line break.
+  const CURRENT_SPAN = /(\*\*Current,[^:*\n]*:[ \t]*`)(BLOCKED)( —[^`*\n]*`\*\*)/;
+  const DATED_CLAUSE = "*Earlier, 2026-09-25 (`D-264`): `BLOCKED —";
+  /** The raw bytes of the dated D-264 clause, from its opening `*` through its closing backtick and `*`. */
+  const datedBytes = (t) => {
+    const at = t.indexOf(DATED_CLAUSE);
+    const close = at < 0 ? -1 : t.indexOf("`*", at + DATED_CLAUSE.length);
+    if (at < 0 || close < 0 || t.indexOf(DATED_CLAUSE, at + 1) >= 0) throw new Error("CORE: dated D-264 clause not found exactly once with its closing `*");
+    return Buffer.from(t.slice(at, close + 2), "utf8");
+  };
+  // The CORE `**Status:**` paragraph, bounded exactly as `sm05Blocked` bounds it (to the first blank line).
+  const statusPara = (t) => {
+    const label = /^\*\*Status:\*\*/m.exec(t);
+    if (!label) throw new Error("CORE pre-image: no status paragraph");
+    const from = label.index + label[0].length;
+    const end = t.slice(from).search(/\n[ \t]*\n/);
+    return { from, to: end < 0 ? t.length : from + end };
+  };
+  const coreMatch = (t) => {
+    const { from, to } = statusPara(t);
+    const para = t.slice(from, to);
+    const all = para.match(/\*\*Current\b/g) ?? [];
+    const m = CURRENT_SPAN.exec(para);
+    if (all.length !== 1 || m === null) throw new Error("CORE pre-image: expected exactly one complete current BLOCKED span in the status paragraph");
+    if (t.split(DATED_CLAUSE).length !== 2 || para.indexOf(DATED_CLAUSE) < m.index + m[0].length) throw new Error("CORE pre-image: dated D-264 clause not found once after the current span");
+    return { index: from + m.index, 0: m[0], 1: m[1] };
+  };
+  /** Changes only the current token, BLOCKED to SELECTED. It proves that every other byte, including the dated clause, is identical. */
+  const coreSelected = (t) => {
+    const m = coreMatch(t);
+    const i = m.index + m[1].length;
+    const next = `${t.slice(0, i)}SELECTED${t.slice(i + "BLOCKED".length)}`;
+    if (next.slice(0, i) !== t.slice(0, i) || next.slice(i + "SELECTED".length) !== t.slice(i + "BLOCKED".length)) throw new Error("CORE mutation touched more than the current token");
+    if (!datedBytes(next).equals(datedBytes(t))) throw new Error("CORE mutation changed the dated D-264 clause bytes");
+    return next;
+  };
+  /** Removes the whole current clause and the one space after it. It proves the dated clause and everything after it are byte-identical. */
+  const coreDatedOnly = (t) => {
+    const m = coreMatch(t);
+    const end = m.index + m[0].length + (t[m.index + m[0].length] === " " ? 1 : 0);
+    const next = t.slice(0, m.index) + t.slice(end);
+    if (next.slice(m.index) !== t.slice(end) || !next.includes(DATED_CLAUSE)) throw new Error("CORE mutation touched the dated clause");
+    if (!datedBytes(next).equals(datedBytes(t))) throw new Error("CORE mutation changed the dated D-264 clause bytes");
+    return next;
+  };
+  // B-162 W06 controlled pipeline (P2/c3). Fixed inputs only: a controlled tracker with one row, fixed CORE texts,
+  // a fixed live map and a current derivation. The checker's own exported chain runs end to end, and the complete
+  // findings array and the complete Gate 2 report are compared by equality against full literals.
+  const CTL_TRACKER = (claim) => `#### 2.3.1 Gate 2 tracker\n\n- **Derived at:** \`aa21f55\`\n- **Gate 2 clearance claimed:** ${claim}\n\n| Entry | Order | Scope | Clearance | Basis |\n|---|---|---|---|---|\n| \`B-901\` | O1 | non-SM05 | open | fixture |\n`;
+  const ctl = (claim, coreText) => {
+    const text = CTL_TRACKER(claim);
+    const t = parseTracker(text);
+    const blocked = sm05Blocked(coreText);
+    const claimed = gate2Claimed(t, blocked);
+    const r = gate2Evaluate({ tracker: t, live: live([["B-901", false]]), claimed, stale: false, children: parseChildMatrix(text), labels: parsePrepLabels(text) });
+    return JSON.stringify({ blocked, claimed, findings: r.findings, report: r.report });
+  };
+  const CTL_UNCLAIMED = JSON.stringify({
+    blocked: true,
+    claimed: null,
+    findings: [],
+    report: "Gate 2 not claimed - reporting only: tracker at aa21f55 (current), 1 row(s), 1 non-SM05 unclosed, 0 SM05 not received, 0 live entries unlisted, 0 §3.3 child(ren) unreferenced, 0 row(s) invalid",
+  });
+  const CTL_TRACKER_CLAIM = (blocked) => JSON.stringify({
+    blocked,
+    claimed: "§2.3.1 reads \"claimed: at `abc1234`\"",
+    findings: ["docs/v1/work-packets/SETUP-SPIKE-000/SV-002.md: Gate 2 clearance is claimed (§2.3.1 reads \"claimed: at `abc1234`\") but non-SM05 row `B-901` (O1) is not closed — close it by an independent `Verified-By` or the Judge's recorded acceptance with its reason (`D-364` items 4, 7)"],
+    report: "Gate 2 CLAIMED (§2.3.1 reads \"claimed: at `abc1234`\"): tracker at aa21f55 (current), 1 row(s), 1 non-SM05 unclosed, 0 SM05 not received, 0 live entries unlisted, 0 §3.3 child(ren) unreferenced, 0 row(s) invalid",
+  });
+  const CTL_CORE_CLAIM = JSON.stringify({
+    blocked: false,
+    claimed: "`V1-SM07` no longer reads BLOCKED",
+    findings: ["docs/v1/work-packets/SETUP-SPIKE-000/SV-002.md: Gate 2 clearance is claimed (`V1-SM07` no longer reads BLOCKED) but non-SM05 row `B-901` (O1) is not closed — close it by an independent `Verified-By` or the Judge's recorded acceptance with its reason (`D-364` items 4, 7)"],
+    report: "Gate 2 CLAIMED (`V1-SM07` no longer reads BLOCKED): tracker at aa21f55 (current), 1 row(s), 1 non-SM05 unclosed, 0 SM05 not received, 0 live entries unlisted, 0 §3.3 child(ren) unreferenced, 0 row(s) invalid",
+  });
   const pure = [
     { name: "gate2: the live tracker parses — rows, derivation commit, unclaimed", got: () => { const t = parseTracker(tOrig); return t && t.rows.length > 0 && /^[0-9a-f]{7}/.test(t.derivedAt) && t.claim === "no"; }, want: true },
     { name: "gate2: the live SM05 packet still reads BLOCKED", got: () => sm05Blocked(sOrig), want: true },
     { name: "gate2: unclaimed + BLOCKED is no claim", got: () => gate2Claimed(tr([]), true), want: null },
-    { name: "gate2: a claim line is a claim", got: () => typeof gate2Claimed({ ...tr([]), claim: "at `abc1234`" }, true), want: "string" },
-    { name: "gate2: SM05 leaving BLOCKED is a claim", got: () => typeof gate2Claimed(tr([]), false), want: "string" },
+    { name: "gate2: a claim line is a claim", got: () => gate2Claimed({ ...tr([]), claim: "at `abc1234`" }, true), want: "§2.3.1 reads \"claimed: at `abc1234`\"" },
+    // B-162 W06 (P2/c2): each case reports "<sm05Blocked> | <gate2Claimed>", where the second value is the claim reason or null.
+    { name: "gate2 W06: one complete current marker with token BLOCKED", got: () => pr(W06_VALID), want: "true | null" },
+    { name: "gate2 W06: live CORE current status changed, dated BLOCKED kept", got: () => pr(coreSelected(sOrig)), want: `false | ${CORE_REASON}` },
+    { name: "gate2 W06: only a dated BLOCKED clause remains", got: () => pr(W06_DATED_ONLY), want: `false | ${CORE_REASON}` },
+    { name: "gate2 W06: live CORE current marker removed, only the dated BLOCKED clause remains", got: () => pr(coreDatedOnly(sOrig)), want: `false | ${CORE_REASON}` },
+    { name: "gate2 W06: status paragraph absent", got: () => pr("# Packet\n\nNo status line.\n"), want: `false | ${CORE_REASON}` },
+    { name: "gate2 W06: current marker lacks an opening backtick", got: () => pr("**Status:** **Current, a (`D-1`): BLOCKED — x** *Earlier, b (`D-2`): `BLOCKED — y`*\n\n"), want: `false | ${CORE_REASON}` },
+    { name: "gate2 W06: current marker lacks a closing backtick, later dated backtick present", got: () => pr("**Status:** **Current, a (`D-1`): `BLOCKED — x** *Earlier, b (`D-2`): `BLOCKED — y`*\n\n"), want: `false | ${CORE_REASON}` },
+    { name: "gate2 W06: current marker token is BLOCKED?", got: () => pr("**Status:** **Current, a (`D-1`): `BLOCKED? — x`** *Earlier, b (`D-2`): `BLOCKED — y`*\n\n"), want: `false | ${CORE_REASON}` },
+    { name: "gate2 W06: two valid current markers", got: () => pr("**Status:** **Current, a (`D-1`): `BLOCKED — x`** **Current, b (`D-3`): `BLOCKED — z`**\n\n"), want: `false | ${CORE_REASON}` },
+    { name: "gate2 W06: a valid current marker alongside a malformed one", got: () => pr("**Status:** **Current, a (`D-1`): `BLOCKED — x`** **Current, b (`D-3`): BLOCKED — z**\n\n"), want: `false | ${CORE_REASON}` },
+    { name: "gate2 W06: a second current marker on a later line of the same paragraph", got: () => pr("**Status:** **Current, a (`D-1`): `BLOCKED — x`**\n**Current, b (`D-3`): `BLOCKED — z`**\n\n"), want: `false | ${CORE_REASON}` },
+    { name: "gate2 W06: explicit tracker claim with CORE blocked", got: () => pr(W06_VALID, "at `abc1234`"), want: `true | ${TRACKER_REASON}` },
+    { name: "gate2 W06: explicit tracker claim when CORE would also give a reason", got: () => pr(coreSelected(sOrig), "at `abc1234`"), want: `false | ${TRACKER_REASON}` },
+    { name: "gate2 W06: two no-marker status literals both read as not BLOCKED", got: () => [sm05Blocked("**Status:** `BLOCKED — x`\n\n"), sm05Blocked("**Status:** `SELECTED — x`\n\n")].join(), want: "false,false" },
+    { name: "gate2 W06: dated-only status gives the exact CORE reason", got: () => gate2Claimed(tr([]), sm05Blocked(W06_DATED_ONLY)), want: CORE_REASON },
+    // B-162 W06 (P2/c3): the current marker terminates within its own clause.
+    { name: "gate2 W06 c3: boundary pair carries byte-identical dated text", got: () => pairDated(W06_PAIR_INCOMPLETE).equals(pairDated(W06_PAIR_WELLFORMED)) && pairDated(W06_PAIR_WELLFORMED).equals(Buffer.from(" *Earlier: `**archived status**`*", "utf8")), want: true },
+    { name: "gate2 W06 c3: incomplete current marker, dated backtick then ** on the same line", got: () => pr(W06_PAIR_INCOMPLETE), want: `false | ${CORE_REASON}` },
+    { name: "gate2 W06 c3: well-formed current marker, same dated text, tracker unclaimed", got: () => pr(W06_PAIR_WELLFORMED), want: "true | null" },
+    { name: "gate2 W06 c3: CORE mutations keep the dated D-264 clause byte-identical", got: () => [datedBytes(coreSelected(sOrig)).equals(datedBytes(sOrig)), datedBytes(coreDatedOnly(sOrig)).equals(datedBytes(sOrig))].join(), want: "true,true" },
+    // B-162 W06 (P2/c4): the label ends within its own clause (critic N1), with byte-identical dated controls.
+    { name: "gate2 W06 c4 N1-a: incomplete label, bold dated clause — dated text identical to its control", got: () => sameDated(N1A_INCOMPLETE, N1A_CONTROL, N1A_DATED), want: true },
+    { name: "gate2 W06 c4 N1-a: incomplete label, bold dated clause on the same line", got: () => pr(N1A_INCOMPLETE), want: `false | ${CORE_REASON}` },
+    { name: "gate2 W06 c4 N1-a control: well-formed current marker, same bold dated clause, tracker unclaimed", got: () => pr(N1A_CONTROL), want: "true | null" },
+    { name: "gate2 W06 c4 N1-b: incomplete label, italic dated clause closed by ** — dated text identical to its control", got: () => sameDated(N1B_INCOMPLETE, N1B_CONTROL, N1B_DATED), want: true },
+    { name: "gate2 W06 c4 N1-b: incomplete label, italic dated clause closed by ** on the same line", got: () => pr(N1B_INCOMPLETE), want: `false | ${CORE_REASON}` },
+    { name: "gate2 W06 c4 N1-b control: well-formed current marker, same italic dated clause, tracker unclaimed", got: () => pr(N1B_CONTROL), want: "true | null" },
+    // B-162 W06 (P2/c4): STATUS exclusions disclosed in c3 (critic N3).
+    { name: "gate2 W06 c4 N3: asterisk pair inside current STATUS fails closed", got: () => pr("**Status:** **Current, a: `BLOCKED — x *y*`**"), want: `false | ${CORE_REASON}` },
+    { name: "gate2 W06 c4 N3: single asterisk inside current STATUS fails closed", got: () => pr("**Status:** **Current, a: `BLOCKED — x*`**"), want: `false | ${CORE_REASON}` },
+    { name: "gate2 W06 c4 N3: line break before the closing backtick fails closed", got: () => pr("**Status:** **Current, a: `BLOCKED — x**\n*Earlier: `**y**`*"), want: `false | ${CORE_REASON}` },
+    { name: "gate2 W06 c5 N3: LF-only line break inside current STATUS fails closed", got: () => { const h = createHash("sha256").update(N3_LF_ONLY, "utf8").digest("hex"); return h === N3_LF_ONLY_SHA256 ? pr(N3_LF_ONLY) : `input sha256 ${h} != ${N3_LF_ONLY_SHA256}`; }, want: `false | ${CORE_REASON}` },
+    { name: "gate2 W06 c3 controlled: unclaimed tracker row, well-formed CORE — complete detail", got: () => ctl("no", W06_PAIR_WELLFORMED), want: CTL_UNCLAIMED },
+    { name: "gate2 W06 c3 controlled: tracker claim, well-formed CORE — complete finding and detail", got: () => ctl("at `abc1234`", W06_PAIR_WELLFORMED), want: CTL_TRACKER_CLAIM(true) },
+    { name: "gate2 W06 c3 controlled: unclaimed tracker row, incomplete CORE marker — complete finding and detail", got: () => ctl("no", W06_PAIR_INCOMPLETE), want: CTL_CORE_CLAIM },
+    { name: "gate2 W06 c3 controlled: tracker claim takes precedence over the incomplete CORE marker", got: () => ctl("at `abc1234`", W06_PAIR_INCOMPLETE), want: CTL_TRACKER_CLAIM(false) },
+    { name: "gate2: CORE leaving BLOCKED is a claim", got: () => gate2Claimed(tr([]), false), want: "`V1-SM07` no longer reads BLOCKED" },
     { name: "gate2: NO claim, unclosed non-SM05 row — report only, no failure", got: () => n(gate2Evaluate({ tracker: tr([row("B-1", "non-SM05", "open")]), live: live([["B-1", false]]), claimed: null, stale: true })), want: 0 },
     { name: "gate2: claim + unclosed non-SM05 row FAILS", got: () => gate2Evaluate({ tracker: tr([row("B-1", "non-SM05", "open")]), live: live([["B-1", false]]), claimed: "x", stale: false }).findings.some((f) => f.includes("is not closed")), want: true },
     { name: "gate2: claim + stale derivation FAILS even when every row is closed", got: () => gate2Evaluate({ tracker: tr([row("B-1", "non-SM05", "closed")]), live: live([["B-1", false]]), claimed: "x", stale: true }).findings.some((f) => f.includes("older than the newest")), want: true },
@@ -1981,34 +2122,101 @@ export async function gate2Mode(results) {
     try {
       got = c.got();
     } catch (e) {
-      results.push({ name: c.name, ok: false, detail: `threw: ${e.message}` });
+      results.push({ name: c.name, ok: false, detail: `threw: ${e.message}`, want: c.want });
       continue;
     }
     const ok = got === c.want;
-    results.push({ name: c.name, ok, detail: ok ? `= ${JSON.stringify(got)}` : `expected ${JSON.stringify(c.want)}, got ${JSON.stringify(got)}` });
+    // `want` and `got` are carried separately (B-162 W06 c4, critic N2) so exported evidence can bind the
+    // fixture's expectation apart from the observed value. The runner line is built from `detail` only.
+    results.push({ name: c.name, ok, detail: ok ? `= ${JSON.stringify(got)}` : `expected ${JSON.stringify(c.want)}, got ${JSON.stringify(got)}`, want: c.want, got });
   }
 
-  await fixture(results, {
-    name: "gate2: the live repository, unclaimed — closure-readiness stays green and reports",
-    modulePath: CHECK("closure-readiness.mjs"),
-    mutate: () => {},
-    restore: () => {},
-    shouldPass: true,
-    expectDetail: "Gate 2 not claimed — reporting only",
-  });
-  await fixture(results, {
-    name: "gate2: claim line recorded on the live tracker — unclosed rows fail",
-    modulePath: CHECK("closure-readiness.mjs"),
-    mutate: () => write(TRACKER_PATH, tOrig.replace("- **Gate 2 clearance claimed:** no", "- **Gate 2 clearance claimed:** at `aa21f55`")),
-    restore: () => write(TRACKER_PATH, tOrig),
-    expect: "is not closed",
-  });
-  await fixture(results, {
-    name: "gate2: SM05 status no longer BLOCKED — counts as a claim and fails",
-    modulePath: CHECK("closure-readiness.mjs"),
-    mutate: () => write(SM05_PATH, sOrig.replace(/`BLOCKED —/, "`SELECTED —")),
-    restore: () => write(SM05_PATH, sOrig),
-    expect: "no longer reads BLOCKED",
+  // B-162 W06 integration cases. Each case does the following:
+  //   1. Reads the raw bytes of every path it may write, before any write.
+  //   2. Builds and validates the whole mutation before writing.
+  //   3. Runs the real check.
+  //   4. Compares the Gate 2 clause of the detail by equality.
+  //   5. In `finally`, restores the original raw bytes and verifies them byte for byte, including after a partial setup failure.
+  // The live tracker stays unclaimed except in the two explicit tracker-claim cases.
+  // These real runs are live-derived evidence: their finding rows and count follow the live tracker and handoffs,
+  // so only the reason and finding prefix are bound here. Full equality is bound by the controlled pipeline cases.
+  const UNCLAIMED = "Gate 2 not claimed - reporting only: tracker at ";
+  const CLAIM_LINE = "- **Gate 2 clearance claimed:** no";
+  const CLAIM_SET = "- **Gate 2 clearance claimed:** at `abc1234`";
+  const PIPELINE_PATH = "docs/v1/work-packets/V1/V1-SM05.md";
+  const PIPE_LINE = "**Status:** Not started; not selected; DoR not written.";
+  const raw = (p) => withRetry(() => readFileSync(p));
+  const trackerClaimed = (t) => {
+    if (t.split(CLAIM_LINE).length !== 2) throw new Error("tracker pre-image: the unclaimed line is not present exactly once");
+    return t.replace(CLAIM_LINE, CLAIM_SET);
+  };
+  const legacyState = () => {
+    const b = sm05Blocked(read(SM05_PATH));
+    return `${b} | ${gate2Claimed(parseTracker(read(TRACKER_PATH)), b)}`;
+  };
+  async function gate2Exact(name, { edits = [], claim, guard }) {
+    const paths = edits.map(([p]) => p);
+    const baseline = new Map(paths.map((p) => [p, raw(p)]));
+    let ok = false;
+    let detail = "";
+    try {
+      const planned = edits.map(([p, make]) => {
+        const before = baseline.get(p).toString("utf8");
+        if (!Buffer.from(before, "utf8").equals(baseline.get(p))) throw new Error(`${p}: pre-image is not valid UTF-8`);
+        return [p, make(before)];
+      });
+      if (guard) guard.before();
+      for (const [p, s] of planned) write(p, s);
+      const out = await runCheck(CHECK("closure-readiness.mjs"));
+      if (guard) guard.after();
+      const g2 = out.findings.filter((f) => f.startsWith(`${TRACKER_PATH}: Gate 2 clearance is claimed (`));
+      if (claim === null) {
+        ok = (out.detail ?? "").includes(UNCLAIMED) && g2.length === 0;
+        detail = ok ? `Gate 2 not claimed - reporting only; 0 Gate 2 findings` : `expected "${UNCLAIMED}" and 0 Gate 2 findings, got: ${out.detail} | ${g2[0] ?? "none"}`;
+      } else {
+        const head = `Gate 2 CLAIMED (${claim}): tracker at `;
+        const prefix = `${TRACKER_PATH}: Gate 2 clearance is claimed (${claim}) but `;
+        ok = (out.detail ?? "").includes(head) && g2.length > 0 && g2.every((f) => f.startsWith(prefix));
+        detail = ok ? `Gate 2 CLAIMED (${claim}); every claim-mode finding names it` : `expected "${head}" and claim-mode findings naming it, got: ${out.detail} | ${g2[0] ?? "none"}`;
+      }
+    } catch (e) {
+      ok = false;
+      detail = `setup or scope check failed: ${e.message}`;
+    } finally {
+      for (const [p, b] of baseline) {
+        try {
+          withRetry(() => writeFileSync(p, b));
+          if (!raw(p).equals(b)) results.push({ name: `${name} — RESTORE`, ok: false, detail: `${p} bytes differ after restore` });
+        } catch (e) {
+          results.push({ name: `${name} — RESTORE`, ok: false, detail: `restore threw for ${p}: ${e.message}` });
+        }
+      }
+    }
+    results.push({ name, ok, detail });
+  }
+
+  await gate2Exact("gate2 W06: live repository, unclaimed — reporting only", { claim: null });
+  await gate2Exact("gate2 W06: explicit tracker claim with CORE blocked", { edits: [[TRACKER_PATH, trackerClaimed]], claim: TRACKER_REASON });
+  await gate2Exact("gate2 W06: CORE current status changed, dated BLOCKED kept", { edits: [[SM05_PATH, coreSelected]], claim: CORE_REASON });
+  await gate2Exact("gate2 W06: CORE current marker removed, only the dated BLOCKED clause remains", { edits: [[SM05_PATH, coreDatedOnly]], claim: CORE_REASON });
+  await gate2Exact("gate2 W06: explicit tracker claim when CORE would also give a reason", { edits: [[TRACKER_PATH, trackerClaimed], [SM05_PATH, coreSelected]], claim: TRACKER_REASON });
+  const coreBytes = raw(SM05_PATH);
+  const trackerBytes = raw(TRACKER_PATH);
+  await gate2Exact("gate2 W06: only pipeline `V1-SM05` status changes with CORE blocked", {
+    edits: [[PIPELINE_PATH, (t) => {
+      if (t.split(PIPE_LINE).length !== 2) throw new Error("pipeline pre-image: status line not present exactly once");
+      return t.replace(PIPE_LINE, "**Status:** Selected (fixture).");
+    }]],
+    claim: null,
+    guard: {
+      before: () => {
+        if (legacyState() !== "true | null") throw new Error(`legacy state before is ${legacyState()}, expected true | null`);
+      },
+      after: () => {
+        if (!raw(SM05_PATH).equals(coreBytes) || !raw(TRACKER_PATH).equals(trackerBytes)) throw new Error("CORE or tracker bytes changed during the pipeline-only case");
+        if (legacyState() !== "true | null") throw new Error(`legacy state after is ${legacyState()}, expected true | null`);
+      },
+    },
   });
 }
 

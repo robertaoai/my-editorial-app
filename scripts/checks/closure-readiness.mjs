@@ -171,7 +171,7 @@ function commitExists(sha) {
 // only: item 5's receipts are reviewed, not parsed, and failing on them would
 // exceed the bound item 7 authorized.
 export const TRACKER_PATH = "docs/v1/work-packets/SETUP-SPIKE-000/SV-002.md";
-export const SM05_PATH = "docs/v1/work-packets/V1/V1-SM05.md";
+export const SM05_PATH = "docs/v1/work-packets/V1/V1-SM07.md";
 const TRACKER_HEADING = /^#{3,4}\s+2\.3\.1\s+Gate 2 tracker\b/m;
 
 /** The §2.3.1 tracker, or `null` when the section is absent. Pure. */
@@ -242,17 +242,41 @@ export function parsePrepLabels(text) {
 const SCOPES = new Set(["SM05", "non-SM05"]);
 const CLEARANCES = new Set(["open", "closed", "received"]);
 
-/** `true` while the SM05 packet's `**Status:**` paragraph still reads BLOCKED. Pure. */
+/**
+ * `true` only while the legacy CORE packet's explicit current status reads BLOCKED. Pure.
+ * Grammar (P2/c4, B-162 W06). The `**Status:**` paragraph runs from that label to the
+ * first blank line or the end of the text. Every explicit current marker (`**Current`)
+ * in the whole paragraph is counted. Zero markers or more than one marker is not
+ * BLOCKED; the gate fails closed and the claim reason surfaces. With exactly one marker,
+ * its span must be complete: `**Current, <label>: ` + backtick + STATUS + backtick + `**`.
+ * Both parts stay within the marker's own clause:
+ *  - LABEL ends at the first colon and cannot contain an asterisk or a line break, so it
+ *    cannot run past the marker's own `**` and borrow a following clause's colon.
+ *  - STATUS cannot contain a backtick, an asterisk or a line break, and its closing
+ *    backtick must be followed directly by the marker's closing `**`, so no backtick in a
+ *    following dated clause can close it, on the same line or a later one.
+ * The result is BLOCKED only when the first whitespace-delimited token of STATUS is exactly
+ * `BLOCKED` (so `BLOCKED?` is not). With no status paragraph, the result is not BLOCKED.
+ */
 export function sm05Blocked(text) {
-  const m = /^\*\*Status:\*\*([\s\S]*?)(?:\n\s*\n|$)/m.exec(String(text));
-  return m ? /\bBLOCKED\b/.test(m[1]) : false;
+  const s = String(text);
+  const label = /^\*\*Status:\*\*/m.exec(s);
+  if (!label) return false;
+  const rest = s.slice(label.index + label[0].length);
+  const end = rest.search(/\n[ \t]*\n/);
+  const para = end < 0 ? rest : rest.slice(0, end);
+  const markers = [...para.matchAll(/\*\*Current\b/g)];
+  if (markers.length !== 1) return false;
+  const span = /^\*\*Current,[^:*\n]*:[ \t]*`([^`*\n]*)`\*\*/.exec(para.slice(markers[0].index));
+  if (span === null) return false;
+  return span[1].split(/\s/, 1)[0] === "BLOCKED";
 }
 
 /** Whether a Gate 2 clearance is claimed, and why. Pure. */
 export function gate2Claimed(tracker, blocked) {
   const lineClaim = tracker && tracker.claim !== null && !/^(no|—|-|none)?$/i.test(tracker.claim);
   if (lineClaim) return `§2.3.1 reads "claimed: ${tracker.claim}"`;
-  if (!blocked) return "`V1-SM05` no longer reads BLOCKED";
+  if (!blocked) return "`V1-SM07` no longer reads BLOCKED";
   return null;
 }
 
@@ -362,7 +386,7 @@ export function gate2Evaluate({ tracker, live, claimed, stale, children = [], la
     }
   }
   const age = stale === true ? "stale" : stale === false ? "current" : "currency unproven";
-  const report = `Gate 2 ${claimed ? `CLAIMED (${claimed})` : "not claimed — reporting only"}: tracker at ${tracker.derivedAt ?? "?"} (${age}), ${tracker.rows.length} row(s), ${unclosed.length} non-SM05 unclosed, ${unreceived.length} SM05 not received, ${missing.length} live entr${missing.length === 1 ? "y" : "ies"} unlisted, ${unreferenced.length} §3.3 child(ren) unreferenced, ${invalid.length} row(s) invalid${invalid.length ? ` [${invalid.map((i) => i.row.key).join(", ")}]` : ""}`;
+  const report = `Gate 2 ${claimed ? `CLAIMED (${claimed})` : "not claimed - reporting only"}: tracker at ${tracker.derivedAt ?? "?"} (${age}), ${tracker.rows.length} row(s), ${unclosed.length} non-SM05 unclosed, ${unreceived.length} SM05 not received, ${missing.length} live entr${missing.length === 1 ? "y" : "ies"} unlisted, ${unreferenced.length} §3.3 child(ren) unreferenced, ${invalid.length} row(s) invalid${invalid.length ? ` [${invalid.map((i) => i.row.key).join(", ")}]` : ""}`;
   return { findings, report };
 }
 

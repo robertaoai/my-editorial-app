@@ -24,12 +24,19 @@ meaning unchanged** — they predate the namespace split and are not renumbered 
 `OD1`–`OD3`; S5's Line 3/`FR-11` portion is governed directly by `D-57`, not `OD3` or `OD4`
 (`D-168`, `D-169`) — only its degraded-mode portion depends on `Q1`'s production half (`OD3`).
 
-### V1 functional increments — `V1-SM05` / `V1-SM06` (`D-232`)
+### V1 slots — `V1-SM05` to `V1-SM09` (`D-479`; earlier `D-232`)
 
 | Qualified ID | MMF | Status | Meaning |
 |---|---|---|---|
-| `V1-SM05` | `MMF-V1-CORE` | Not started; not selected. **`BLOCKED`** (packet status, `D-264`; updated `D-434`): `SV-002` accepted; lifting the block requires a separate Judge decision. *Earlier (`D-264`): `SETUP-SPIKE-000` attempt `SV-002` open.* | First working-software increment — a **limited Route-1 evidence slice** (`D-249`): it records and displays accepted business-stage, role, task and evidence facts and does not claim `transition:T*` execution |
-| `V1-SM06` | `MMF-V1-USABLE` | Not started; not selected | Second increment — **board/audit visibility and the bounded LinkedIn `ManualReady` event** (`D-243`, `D-249`); it creates no `Published` state, no automated WordPress delivery and no live-URL confirmation. Also the first increment to receive Phase 3 CI work and the hosted migration, as a separate Project allocation (`D-381`) |
+| `V1-SM05` | `MMF-V1-PIPELINE` | Not started; not selected; DoR not written | Log; `EG1` to `EG5` on `ROUTE-PROD-1` with logged transitions; return with reason; board (state) (`D-479` item 6) |
+| `V1-SM06` | `MMF-V1-PUBLISH` | Not started; not selected | Delivery: after the `EG5` final decision the LinkedIn target becomes eligible for `ManualReady` (sole requester `ROLE-SENIOR-JOURNALIST`), then the Chief Editor confirms the live LinkedIn URL (`D-479` item 7); topic and category filters; audit view |
+| `V1-SM07` | `MMF-V1-CORE` (identity kept) | Not started; not selected. **`BLOCKED`** (packet status, `D-264`; updated `D-434`; moved with the `FR-15` content by `D-479` item 6): `SV-002` accepted; lifting the block requires a separate Judge decision | Newsdesk ranking and routing evidence (`FR-15`; `AC-23` to `AC-26`). DoR blocked until the `business:T*` normalisation act and the `D-434` lift |
+| `V1-SM08` | `ENB-V1-RELEASE` (enabler, not an MMF) | Planned enabler work packet; no packet file yet | Hosted migration, Phase 3 CI and measured success criteria; receives `SM06-P3-01` to `SM06-P3-06` (`D-479` item 8) |
+| `V1-SM09` | IP iteration (no MMF, no feature DoD) | Planned; no packet file yet | Buffer, V1 inspect and adapt, freeze decision (`D-203`), V2 backlog ranking |
+
+**Reading rule (`D-479` item 6, decided 2026-11-07).** Text in this file dated before 2026-11-07 that says `V1-SM05`,
+`V1-SM06`, or bare `SM05`/`SM06` for a slot means the binding then in force: `V1-SM05` = the `FR-15` evidence slice,
+now `V1-SM07`; `V1-SM06` = board and `ManualReady`. Dated text is not rewritten.
 
 **Current boundary and partial `CR-19` (`D-247`–`D-251`, 2026-09-21).** V1 is `V1-SM05` and `V1-SM06` and
 **ends at the bounded LinkedIn target-level `ManualReady` outcome.** **It satisfies the customer's `CR-19` scenario
