@@ -4951,3 +4951,29 @@ The three transcript copies are absent from the P1 tree under the Judge's BK-2 t
 | `r1-append/authority/disposition-1925.jsonl` | 11010 | `021f5b747cc77971d0d88ad8fb2232bbff93732c1dc6a17a96d1e5903fac3ca2` |
 
 This receipt follows the T1-r5 append filed locally at `0521ff6348aacb4d7c03f6f3baa943aa65ff0bc6`. B-162 remains Open and Gate 2 remains unclaimed.
+
+## Lane A worklog correction F1 - Git hash use in the Task 2 turns (2026-11-28)
+
+**Owner:** Lane A. **Governing record:** Claude session `d39b55f9-a96c-4090-a72c-58db4e22d033`, line 1319, UUID `a3a293b9-4bf7-4865-a8a9-260dc3246048`, 2026-11-23T15:29:51.602Z, 35,187 bytes, SHA-256 `d1f3e7fb4e6e41575a73062f4e5aa40c0409a8a99468ff46eb43bd46a2a0b1cd`: correction row F1 and the filing order. This section corrects the worklog only. It leaves the historical Git evidence and every prior disposition intact; filing it adds one commit that changes only this file's blob and the trees that contain it. B-162 stays **Open** and Gate 2 stays unclaimed.
+
+**Correction.** The turn record at line 1159 of that session said blob and tree IDs were computed in Node, not with `hash-object`. That was incomplete in three places. At line 179, a pin check ran `git hash-object --stdin` and computed the earlier `D-487` R1 result blob ID; the line 1319 matrix did not list it. At lines 764 and 862, two hook checks ran `git hash-object <file>` on `.githooks/commit-msg` and `scripts/lane-gate.mjs`. None of the three used `-w`, so none wrote a Git object. The IDs at the later lines listed below were computed in Node.
+
+| Record | Session line | UTC | What ran | Git objects written |
+|---|---|---|---|---|
+| Timeout capture (stays disclosed) | Harness output `C:/Users/rober_24syk4j/AppData/Local/Temp/claude/e52f6e3650175a89/d39b55f9-a96c-4090-a72c-58db4e22d033/tasks/b73nrkqgy.output`, 4,064 bytes, SHA-256 `fd163592c6e58106e43d4de69deaa85e85b5165b6f386ed30816838d74b1ab85`; notification at line 808 | 2026-11-23T14:43:10.765Z | Capture of a background command that timed out | None |
+| Turn 1 pin check (not in the line 1319 matrix) | 179, `6faf8f13-abce-43b5-9f6f-86c8df86c611` | 2026-11-23T13:49:32.918Z | `git hash-object --stdin`, without `-w`, over the Register and the `D-487` R1 append; it printed blob `978c455223b32f3c03e5aa2fac70eb67a432fb54` | None |
+| Turn 1 hook check | 764, `6e97e142-4f6a-4d0e-89ba-71d789398fc2` | 2026-11-23T14:10:57.537Z | `git hash-object .githooks/commit-msg`, without `-w` | None |
+| Turn 2 hook check | 862, `d9a7d336-d897-4730-bf34-282cf5520e56` | 2026-11-23T14:55:53.105Z | `git hash-object scripts/lane-gate.mjs`, without `-w` | None |
+| Candidate IDs | 1000, 1021, 1077-1099, 1117, 1129 and 1148 | 2026-11-23 | Node SHA-1 over the Git object header and bytes | None |
+
+**Filing order.** Lane B clean-retrieval evidence, then T1-r5, then Lane B's attributed receipt, then this F1:
+
+| Step | Commit | Sole parent | Path scope |
+|---|---|---|---|
+| P1 custody | `4d0a64db622601e91ac7bf5cabf50dbd9a0b6d5f` | `2a51180af3fd5d813a1a9f3239cb50d373facd57` | 136 added paths |
+| T1-r5 | `0521ff6348aacb4d7c03f6f3baa943aa65ff0bc6` | `4d0a64db622601e91ac7bf5cabf50dbd9a0b6d5f` | `docs/handoff/B-162-consolidated-findings-and-delivery-controls.md` only |
+| Lane B receipt | `49711662ab626ed93bd2ba4428548b33eb2c50ab` | `0521ff6348aacb4d7c03f6f3baa943aa65ff0bc6` | `docs/handoff/B-162-consolidated-findings-and-delivery-controls.md` only |
+
+Lane B filed its receipt after the Judge accepted the timing gap: Codex rollout `01a21e56-6d9a-7cb0-9e59-9f5681b15229`, line 4662, `msg_01a221c8-d9f7-77b0-95a8-977710c83a3b`, 2026-11-28T10:52:20.855Z, 2,867 bytes, SHA-256 `499e93e5e5cd803e5fa68ce0a25878707a5613843208b91867cbc1aa8ec89ed1`. Lane B verified the manifest dispositions after T1-r5 was filed locally.
+
+**Return condition.** Lane B Level 1 and Lane C Level 2 review the F1 to F9 corrections. Each receipt and filing commit, this one included, falls in the actual P2 range, which is bound under its own delivery release.
