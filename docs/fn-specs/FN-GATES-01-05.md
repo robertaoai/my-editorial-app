@@ -549,6 +549,8 @@ current behaviour.
 
 > **Namespace note `[V1]`, 2026-10-04 (`D-414`, GR-010).** The `EG1`–`EG5` nodes below are held technical-catalog context. They are not V1 `EG` task/evidence records (§4.4–§4.6), and a shared label is not identity or execution evidence.
 
+> **Lifecycle note `[V1]` (`D-479` item 5, decided 2026-11-07).** The `D-171` hold is released for one contract: the single-reviewer production route `ROUTE-PROD-1`. On that route `EG4` is `ROLE-CHIEF-EDITORIAL-DESK` alone, and `EG5` is `ACCESS-ROLE-CHIEF-EDITOR`, human only, with the blind order of §11.1. That contract is selected for `V1-SM05`. The lifecycle column below stays `decided_target_held` for every other route; multi-reviewer routes, `AC-05b`, `AC-07b` and the current order of Sections 1–10 stay held. Sections 1–10 are unchanged.
+
 | Node | Transition mapping (held technical `transition:T*`, `D-414`) | Target executor role (`ROLE-*`, see `raci-involvement-matrix.md` §8) | Lifecycle |
 |---|---|---|---|
 | `EG1` | `T1` | `ROLE-REPORTER` | `decided_target_held` |

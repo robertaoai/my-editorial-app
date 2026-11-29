@@ -48,6 +48,16 @@ deferred**, entry by entry, rather than left implicit:
 | **05** | `D-247`/`D-249`: V1 satisfies `CR-19` only partially; `V1-SM05` claims no `transition:T*` execution | ~~Deferred~~ **Discharged 2026-09-24** — as Entry 01 (`D-256`, `D-259`) |
 | **06** | `D-249`: `V1-SM05` is a limited evidence slice; its review set includes this entry | ~~Deferred~~ **Discharged 2026-09-24** — as Entry 01 (`D-256`, `D-259`) |
 
+**Flags — `D-479` (decided 2026-11-07).** The hosted artifact was **not** read, compared or republished by this pass,
+and this ledger is **not** publication evidence. External Encyclopedia work has its own route. Entry 02 is unaffected.
+
+| Entry | New trigger (`D-479`) | Hosted comparison |
+|---|---|---|
+| **01** | Item 5: `D-171` released for the `EG` catalog contract on `ROUTE-PROD-1`; `EG4` is the Chief Editorial Desk alone and `EG5` is the Chief Editor, human only | Not compared |
+| **03** | Item 4: the `business:T*` stages (`FR-15`) are not yet normalised and are not a V1 UI anchor | Not compared |
+| **04** | Item 7: after the `EG5` final decision the LinkedIn target becomes eligible for `ManualReady`; manual publish with the live LinkedIn URL writes a `Published` event and, for the first live target, promotes the article | Not compared; the existing `V1-SM06` deferral above stands |
+| **05**, **06** | Item 6 re-binds `V1-SM05` (the evidence slice is now `V1-SM07`); item 3 amends `D-247`, so V1 delivers the full `CR-19` path | Not compared |
+
 **Findings section (`AF-01`…`AF-11`) and the Judge decision guide are reviewed opportunistically**
 alongside whichever entry they're attached to — they are not separately tracked here. `AF-01` was
 resolved and reclassified in the same v13 pass that updated Entry 01, from the same trigger

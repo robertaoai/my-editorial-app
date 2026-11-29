@@ -95,6 +95,7 @@
 | `docs/v1/work-packets/V1/V1-SM08.md` | `D-479` item 6 — planned enabler work packet for `ENB-V1-RELEASE`; receives `SM06-P3-01`–`06` (item 8) | ⏳ **Planned — not created** |
 | `docs/v1/work-packets/V1/V1-SM09.md` | `D-479` item 6 — planned IP iteration work packet (no MMF, no feature DoD) | ⏳ **Planned — not created** |
 | `supabase/migrations/` — new migration replacing the current-order executor rows of `0002`'s `allowed_transitions` | `D-479` item 5 — Lane B work, named by the `V1-SM05` work order; `0001` and `0002` are not edited | ⏳ **Planned — not created** |
+| `docs/v1/V1-INTENT-INDEX.md` | `D-479` item 9 — V1 read-first navigation map; grants no build authority | ✅ **Created 2026-11-30** |
 | `docs/graph-fragments/restore-docs-layer.js` | `D-246` — replays docs-layer nodes by id from a dated graph backup after a rebuild dropped them; overwrites nothing | ✅ **Created 2026-09-20** |
 | `docs/graph-fragments/frag137.json` | `D-246` — curated nodes for documents and decisions created after the last backup (work packets, SPECS index files, `D-242`–`D-246`) | ✅ **Created 2026-09-20** |
 | `docs/graph-fragments/frag138.json` | `D-247`–`D-251` — curated nodes for the five decisions, and corrected descriptions for `FR-09`, `FR-10` and `D-244` | ✅ **Created 2026-09-21** |
@@ -607,7 +608,8 @@ README. Every file keeps its inventory row and status.
 `V1-SM07.json`, with the `FR-15` scope and the `BLOCKED` status. Their rows keep their `D-240`/`D-259` provenance and
 creation dates. A new `V1-SM05.md` is created for `MMF-V1-PIPELINE` (item 12). `V1-SM06.md` is re-scoped to
 `MMF-V1-PUBLISH`. `V1-SM08.md`, `V1-SM09.md` and the Lane B executor migration are planned, not created. The receipt
-`V1-SM05-jev-readiness.json` keeps its name as dated evidence.
+`V1-SM05-jev-readiness.json` keeps its name as dated evidence. Commit 2b, 2026-11-30: `docs/v1/V1-INTENT-INDEX.md` is
+created (item 9).
 
 ## Temporary / Draft Artifacts
 

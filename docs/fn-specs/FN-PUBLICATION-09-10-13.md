@@ -201,6 +201,25 @@ never a direct Delivery-stage edit.
 component or framework choice belongs here (`SPECS` and an authorized Lane B refinement own those).
 This section is a **current-scope note** for §4.1 and §4.2, whose `[V1]` origin is unchanged.
 
+**Amended (`D-479` items 3 and 7, decided 2026-11-07) — current scope.** Where this note and the text below differ,
+this note controls; the text below is kept as history.
+
+- After the `EG5` final decision (article `Approved`), the LinkedIn target becomes eligible for `ManualReady`; it no
+  longer waits for the `business:T5` record. `ROLE-SENIOR-JOURNALIST` stays the sole authorized requester, and the
+  content binding is unchanged (`D-250` as amended).
+- `FR-10` enters V1 for the LinkedIn target only, in `V1-SM06`, at the Delivery node. The Chief Editor
+  (`ACCESS-ROLE-CHIEF-EDITOR`, human only) enters and confirms the live LinkedIn post URL for a target that holds a
+  `ManualReady` event.
+- Validation, all required, with no network fetch: the scheme is `https`; the host is `linkedin.com` or
+  `www.linkedin.com`; the path is a post, a feed update or an article, and the `V1-SM06` DoR fixes the exact patterns;
+  no other publication target holds the same URL.
+- On success, one `Published` publication event is written for that target, with `actor_type = human` and
+  `published_url` set to the entered URL. If this is the article's first live target, the article becomes `Published`
+  in the same transaction. On failure, the entry is refused with a named reason; no event is written and no state
+  changes.
+- No new enum value. The UI may label the result "Manually published".
+- Automated WordPress publication, retry and credentials stay a V2 target. §4.2's behaviour text is unchanged.
+
 **What V1 delivers.** After the `business:T5` Chief Editorial Desk ranking/routing record completes,
 the system may record that the article's **LinkedIn** target is ready for a human to post manually, as a
 target-level **`ManualReady`** event. It is a publication event, not an article state: it never marks

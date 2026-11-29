@@ -10,6 +10,8 @@ Where anything conflicts, `docs/v1/V1-DECISION-REGISTER.md` decides (`D-58`).
 - Authority: the frozen `docs/PRD.md`, Charter and `0001_init.sql`; then the Register; then
   `docs/Modular_PRD.md` → `docs/fn-specs/` → `docs/specs/` (`D-29`). Read `docs/v1/V1-BUILD-SPEC.md`
   and the Register first.
+- For V1 slot work, open `docs/v1/V1-INTENT-INDEX.md` first (`D-479` item 9). It maps each slot to its sources,
+  grants no authority and leaves the order above unchanged.
 - An Approve verdict is not permission. Execution needs the Judge's Register act, a bounded unit
   and the `Active` lane (`D-183`, `D-186`). The Judge is the user (`D-158`).
 - Every analysis ends with an Approve / Approve-with-conditions / Defer / Reject table that names

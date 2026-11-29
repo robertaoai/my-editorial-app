@@ -24,6 +24,10 @@ meaning unchanged** — they predate the namespace split and are not renumbered 
 `OD1`–`OD3`; S5's Line 3/`FR-11` portion is governed directly by `D-57`, not `OD3` or `OD4`
 (`D-168`, `D-169`) — only its degraded-mode portion depends on `Q1`'s production half (`OD3`).
 
+**Superseded in part (`D-479` item 6, decided 2026-11-07).** `V1` now has five slots, `V1-SM05` to `V1-SM09` (table
+below). The sentences above that end `V1`'s functional milestone at `V1-SM06` and say `V1` has no functional Sprint 3
+or Sprint 4 are history. The `S5`/`S6` labels keep their meaning.
+
 ### V1 slots — `V1-SM05` to `V1-SM09` (`D-479`; earlier `D-232`)
 
 | Qualified ID | MMF | Status | Meaning |
@@ -45,6 +49,12 @@ admitted into V1 nor sent to V2 by this boundary, and no destination is inferred
 customer's statement and stays unchanged. The `ManualReady` contract — eligibility, the sole authorized
 requester `ROLE-SENIOR-JOURNALIST`, content binding, refusal and replay — is `D-250`; the physical mechanism is
 Lane B's, later. Natural-person access is `ACCESS-ROLE-CHIEF-EDITOR` (`D-251`).
+
+**Superseded (`D-479` item 3, amending `D-247`, decided 2026-11-07).** V1 now delivers the customer's `CR-19` path:
+log, five editorial gates with logged transitions, final approval, LinkedIn `ManualReady`, manual publish with the
+live LinkedIn URL, board and audit. The paragraph above is history. Automated WordPress publication, retry and
+credentials stay a V2 target, and generated AI tagging stays `PBL-11`. Recorded drift, not changed: the frozen PRD says
+"Chief Journalist approves", but on `ROUTE-PROD-1` the final decision (`EG5`) is the Chief Editor's.
 
 **Stacked-PR boundary and migration semantics (`D-252`, 2026-09-22).** The `V1-SM05` branch and
 pull request are **stacked**: based on and targeting `docs/journal-2026-08-16`, not `main`;
@@ -76,6 +86,13 @@ pre-entry clearance check that cannot require `V1-SM06` execution, and existing 
 CI result is not a DoD prerequisite. `AC-NF-03` still describes CI running on every push, and existing CI keeps
 running. The chain is: accepted local `V1-SM05` DoD → separately accepted baseline-promotion PR (`V1-SM06`'s entry
 prerequisite) → `V1-SM06` entry → separately authorized Phase 3 CI and hosted work.
+
+**Amended (`D-479` item 8, decided 2026-11-07).** `V1-SM08`, not `V1-SM06`, is the first increment to receive Phase 3
+CI work and the hosted migration. Receipts `SM06-P3-01` to `SM06-P3-06` move to `V1-SM08` and keep their IDs; until
+`V1-SM08.md` exists they stay in `V1-SM06.md`'s receipt table under that custody. `D-383`'s local-validation rule
+applies to `V1-SM05`, `V1-SM06` and `V1-SM07`. The separately accepted baseline-promotion PR is `V1-SM08`'s entry
+prerequisite (`D-486`). `D-252`'s stacked-branch terms above stay with the content
+now in `V1-SM07`; the new `V1-SM05` branch is named by its work order.
 
 **State-1 lifecycle, branch name and sequencing (`D-253`, 2026-09-22).** The State-1 readiness PR is
 **documentation-only**: no implementation change, and DoD gates acceptance and merge rather than
@@ -114,6 +131,12 @@ DoD credit. `V1-SM05` is **`BLOCKED`** as a packet status (not a lane state) unt
 conditions and the Judge lifts the block. `SV-001` is the completed pre-selection handoff-validation history and
 success-drift baseline, not a feature DoR/DoD run. Every validation attempt pins the reusable, result-free template
 `docs/templates/dor-dod-validation/v1.md` by SHA-256, and future setup closure follows `D-264`'s transfer invariant.
+
+**Amended (`D-479` items 3 and 7, decided 2026-11-07).** `FR-10` enters V1 for the LinkedIn target only. `V1-SM06`
+carries Delivery: after the `EG5` final decision the LinkedIn target becomes eligible for `ManualReady`, then the Chief
+Editor confirms the live LinkedIn URL (`FN-PUBLICATION-09-10-13.md` §12). The statements above that `V1-SM06` carries
+only `ManualReady` and that live-URL confirmation is a V2 target are history. Automated WordPress publication, retry
+and credentials stay a V2 target.
 
 **`D-266` (2026-09-26) — `SV-002` sequence.** Loader runs `SV2-U02-A` (Claude Code, independent), `-B` (parent) and
 `-C` (child) come **before** any rule-file or parity-check edit. The rule files are then refactored atomically to the
@@ -461,6 +484,11 @@ behaviour. Jev's scope parity now covers every ID shape. `DOR-R7` is checked on 
 receipt evaluated at a clean commit; **every `V1-SM05` DoR row is now checked.** Issue, push, branch and
 State-1 PR remain separately authorized acts (`D-253`).
 
+**Superseded in part (`D-479` items 5 and 6, decided 2026-11-07).** This paragraph's `V1-SM05` is the `FR-15`
+evidence slice, now `V1-SM07`. `FR-04a`/`FR-05a`, `AC-05a`/`AC-06a`/`AC-07a` and `AC-11`/`AC-12` now belong to the new
+`V1-SM05`, for `ROUTE-PROD-1` only, so "no later packet is named" no longer holds. Multi-reviewer routes, `AC-05b` and
+`AC-07b` stay held under `D-171`.
+
 **`D-261` — Product owner for the slice; `DOR-R7` reopened, then re-closed (2026-09-24).** `docs/handoff/B-134`
 showed the `D-260` receipt proved only that the lower tiers agree with each other: the §4.4 scenarios had no
 `Modular_PRD` owner, and `AC-01` carried two meanings. `Modular_PRD.md` now owns the slice as `US-15`/`FR-15`
@@ -726,6 +754,14 @@ so a rule about when a lane may begin belongs in the reader's line of sight.
 > replaces `EA` · consuming gates refuse on missing required operation evidence, not on operation title ·
 > a route may not be enabled while any of its required/triggered operations has an unresolved executor,
 > accountability, or atomic-completion contract (`D-177`, `B068-R40`).
+>
+> **Released for one contract (`D-479` item 5, decided 2026-11-07).** This is the fresh, separate build authorization
+> that `D-171` item 1 requires, for one contract only: the `EG` catalog target contract on `ROUTE-PROD-1`, selected for
+> V1 in `V1-SM05` (the `D-171` item 2 matrix, `D-175`–`D-179`, and the `FN-GATES-01-05.md` §11.1 single-reviewer
+> rows). On that route `EG4` is `ROLE-CHIEF-EDITORIAL-DESK` alone, and `EG5` is `ACCESS-ROLE-CHIEF-EDITOR`, human
+> only, with §11.1's blind order. The hold above stands for multi-reviewer routes, `AC-05b`, `AC-07b` and the current
+> order. A new Lane B migration, named by the `V1-SM05` work order, replaces the `allowed_transitions` executor rows
+> that `0002` encodes for the current order; `0001` and `0002` are not edited.
 
 Actor context on every action · four-eyes evaluator behind `FOUR_EYES_MODE` · **T5 is Line 2, human-executed** · **blind first pass at T5** — Line 2 records its disposition *before* the Line 1 recommendation is revealed, without which agreement cannot be distinguished from anchoring · T6 validates against T5's recorded fields, not a boolean · **T6→T5 return rate logged distinctly** · `EmergencyBypass` as `event_type` · hard block on one identity holding both Line 1 and Line 2 roles (`SEC-01`).
 
