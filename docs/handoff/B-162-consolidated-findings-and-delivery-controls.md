@@ -4977,3 +4977,66 @@ This receipt follows the T1-r5 append filed locally at `0521ff6348aacb4d7c03f6f3
 Lane B filed its receipt after the Judge accepted the timing gap: Codex rollout `01a21e56-6d9a-7cb0-9e59-9f5681b15229`, line 4662, `msg_01a221c8-d9f7-77b0-95a8-977710c83a3b`, 2026-11-28T10:52:20.855Z, 2,867 bytes, SHA-256 `499e93e5e5cd803e5fa68ce0a25878707a5613843208b91867cbc1aa8ec89ed1`. Lane B verified the manifest dispositions after T1-r5 was filed locally.
 
 **Return condition.** Lane B Level 1 and Lane C Level 2 review the F1 to F9 corrections. Each receipt and filing commit, this one included, falls in the actual P2 range, which is bound under its own delivery release.
+
+## B-162 line 51 and handover evidence (2026-12-16)
+
+### 1. Parent task — Keep the evidence in B-162
+
+| Item and status | Owner and dependencies | Evidence | Judge disposition | Affected documents | Verification and closure |
+|---|---|---|---|---|---|
+| **B-162 line 51** — Transfer and number review complete. B-162 stays open. | Use this row for both items. Follow the [completion checks](#3-dependencies-and-completion-checks). | [Full output](artifacts/B-162/line-51/aggregate.txt) · [Shortened display](artifacts/B-162/line-51/display.txt) · [Handover instructions](artifacts/B-162/line-51/extracts.json) · [Source map](artifacts/B-162/line-51/manifest.json) | The Judge [released D-490 and D-491](#2-judge-instruction) on 2026-12-16. The line 51 approval and recording hold remain in force. | Keep the feedback here. Do not change the [Register](../v1/V1-DECISION-REGISTER.md), [Graphify](../graph-fragments/README.md) or the [encyclopedia ledger](../ENCYCLOPEDIA-SYNC.md#how-to-use-this-file). | **Qualifies** — [Check 572 and result 580](artifacts/B-162/line-51/gate.json) confirm 18 lines and exit code 0. See the [receipt](#4-source-locations-for-the-transfer). |
+
+### 2. Judge instruction
+
+This instruction replaces the earlier number reservations and the proposed placement for line 51.
+Neither item became a Register decision. Keep the earlier references as evidence only.
+
+- Keep D-489 (R2) at §5.14e312, slot 48. Disregard the D-490 claim to that position.
+- Leave §5.14e313, §5.14e314 and the associated slots unassigned. This includes slot 50.
+- Close the earlier gaps in their existing B-series records before any new assignment. Keep each item and its evidence together.
+- Wait for a separate Judge assignment before you use either number. Apply D-54 to any future decision.
+
+Keep all scores, verdicts, Stops and other holds. Preserve the AU:1073 and S:213 findings.
+This instruction gives no authority to stage, commit, push or release work.
+
+**Judge source** — `HOME/.codex/sessions/2026/12/16/rollout-2026-12-16T19-16-10-01a27e91-1ff8-7ab2-b5a1-e973562f0829.jsonl`, turn `01a27edf-8efc-7d62-90bb-61333d04f85f`.
+Use `/payload/content/0/text` for both records. Hash the decoded UTF-8 bytes.
+
+- Request — record 1495, `2026-12-16T12:41:50.261Z`, 577 bytes, SHA-256 `0a25981fdd7eb07e588ec7753a92781ec3699052a31e3b45f6a8dbbdc1f094bc`.
+- Confirmation — record 1584, `2026-12-16T12:44:01.334Z`, 775 bytes, SHA-256 `7995272e9c073d9060ffc5a2957fcc70a27d99aea2694a69b119eb57733a9d82`.
+
+### 3. Dependencies and completion checks
+
+| Step | Owner | Result |
+|---|---|---|
+| 1 | Lane B — Complete | Lane B checked the sources in layer 4. The manifest identifies each source and its revision. It links the commands to their results. |
+| 2 | Lane B — Complete | The Judge requested the transfer. Lane B copied the extracts to B-162 and kept the originals. Identical extracts share one copy. |
+| 3 | Independent reviewer (`verify_step3`) | All 54 extracts matched 29 source files. All [SHA-256 checks](artifacts/B-162/line-51/SHA256SUMS) passed. For J and C, the reviewer used prompt or call IDs where turn IDs were unavailable. |
+| 4 | Lane B and independent reviewer | The review covered 71 local refs, 13 worktrees, 26 plans and retained drafts. Of the 71 refs, 66 had a Register. None of those Registers contained either decision. One worktree had an unstaged D-490 edit for slot 48. |
+| 5 | Judge | The Judge removed the Lane A confirmation step for this feedback. No new number or slot was assigned. |
+
+### 4. Source locations for the transfer
+
+Use the original record numbers. In the paths below, `HOME` means `C:/Users/rober_24syk4j` and `OUT` means `C:/CoWork/outputs`.
+
+| Evidence | Source and boundary |
+|---|---|
+| R2 placement | `HOME/.codex/archived_sessions/rollout-2026-11-30T03-20-13-01a228c0-3018-7f51-a211-3a5bd029561d.jsonl.zst` records 734 and 741. Pair `HOME/.claude/projects/C--robertaoai-my-editorial-app/aa7b38da-21d2-4e1b-8337-87e3570dadca.jsonl` records 1012 and 1018. Keep the 4,569-byte selection and the 7,706-byte addition separate. |
+| Reservation and withdrawal | `HOME/.codex/sessions/2026/12/05/rollout-2026-12-05T18-08-48-01a24477-35c4-7230-9823-02e3ee9acbd5_01a245ad-8252-79b1-a098-5ebbe669730b.jsonl` records 6694, 6779, 6792, 6839 and 8064. Check `OUT/B162-HANDOVER-A1/evidence/entry/collision-recheck.json` lines 257–270 and `OUT/B162-HANDOVER-A1/evidence/checkpoints/B162-R8-H3-PROVISION-A1/prelaunch-collision.json` lines 51–57 and 279–296. |
+| Line 51 result | `HOME/.codex/sessions/2026/12/15/rollout-2026-12-15T00-14-00-01a27555-1799-7722-92a6-ce57f968592f.jsonl` records 48, 50 and 51. Use record 50 field `/payload/item/aggregated_output` for all 18 lines. The field has 1,851 UTF-8 bytes. Its SHA-256 is `f685453c8954ab294623d8ea2f254e5b91da94fe4f661f7624b790905fc06be1`. |
+| Judge disposition, verification and placement | `HOME/.claude/projects/C--robertaoai-my-editorial-app/7d339027-4dae-48b0-a61a-d6e5d7e417c8.jsonl` record 508, field `/message/content/1/text`, lines 6 and 42–43. Pair check 572 with result 580. See records 588, 634, 747 and 895 for the later instructions. Records 747 and 895 contain the same instruction. Pair edit 823 with result 831. Check the 3,418-byte unstaged addition in `OUT/D-488-authority-b356575/worktree/docs/v1/V1-DECISION-REGISTER.md` from line 31987. Its SHA-256 is `044b39bcc59549ddc46e2e1504979ee65d7c7544748e6eed472220ae28f918be`. |
+| Delivery and holds | Check `OUT/D-489-2B-D489-2B-A1b/INDEX.json` against `OUT/D-489-2B-D489-2B-A1-lane-c/RECEIPT.json` lines 23–31 and 78–86. Check both `C:/CoWork/output` and `OUT` for related evidence. Exclude the duplicate B-158 repair file. |
+
+A source link alone does not complete a transfer. Keep raw transcripts and unrelated data outside the repository.
+
+**Lane B transfer receipt — 2026-12-16**
+
+Lane B read all eight files back. The byte counts and SHA-256 hashes matched for 54 distinct extracts from 29 source files.
+The [checksum list](artifacts/B-162/line-51/SHA256SUMS) covers the other seven files. Its SHA-256 is `d7bd7f3e7c39bd9aa165111331eb50a4edb670506a54c314894fc199997c9dd1`.
+The display does not show lines 9 and 10 in full. Use record 50 for both lines.
+Records 747 and 895 share one copy. The manifest keeps both event references.
+
+Use the [retained extracts](artifacts/B-162/line-51/extracts.json) for the handover history. See `instruction6779`, `instruction6792`, `instruction6839` and `continuation`.
+The collision checks identify D-491, §5.14e314 and slot 50 at H:221–223 and K:257–259. They do not record a decision.
+The [edit receipt](artifacts/B-162/line-51/edit-receipt.json) identifies the unstaged D-490 text at W:31988, 31990 and 31998.
+Keep that text unchanged as evidence. Do not file it.
