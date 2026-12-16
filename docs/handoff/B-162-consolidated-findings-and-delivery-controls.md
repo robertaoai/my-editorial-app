@@ -5163,16 +5163,17 @@ An in-memory [clearance test](../../scripts/checks/closure-readiness.mjs#L375) r
 
 ### Dependencies and return evidence
 
-1. **Judge — Q2.** Authorize the protected `SV-002.md` path before Lane A changes it. Use the existing [G10 map](artifacts/B-162/task2-v1-sm05/r5/g10-map-r5.md#L25).
-2. **Lane A — Parent first.** At a current commit, propose one B-162 parent row. Give its order, scope, clearance and reason. Account for the delivery controls in the parent unless a valid child key applies.
+1. **Judge — Q2 approved.** See the authorization below and the [G10 map](artifacts/B-162/task2-v1-sm05/r5/g10-map-r5.md#L25).
+2. **Lane A — Parent first.** Check the current commit. Apply the authorized parent row only if all Q2 conditions hold.
 3. **Lane A — Children.** Trace pipeline readiness to `V1-SM05`. Keep the [Q10 proposals](artifacts/B-162/task2-v1-sm05/r5/g10-map-r5.md#L31) for T-1, T-2 and U0a–U0c with the FR-15 review for `V1-SM07`. The Judge has not approved those deferrals. Do not use proposal labels as tracker keys.
 4. **Lane B — Review the return.** Check the parent and each applicable key against §§2.2 and 3.3. Require a readiness-to-completion receipt for each SM05 obligation. For each non-SM05 closure, require independent verification or the Judge's recorded reason. Repeat the clearance test and confirm that B-162 is no longer missing.
 
-**Approve** the intake finding. **Defer** tracker changes and clearance. Keep B-162 Open.
+**Approve** the intake finding. **Defer** clearance. Keep B-162 Open.
 
-### Q2 — Draft Judge authorization for the B-162 parent
+### Q2 — Judge authorization for the B-162 parent
 
-**Lane B proposal only.** The Judge has not issued this instruction. Filing this draft does not change SV-002.
+**Approved by the Judge on 2026-12-16.** The Judge approved the Q2 draft at `c4d35e42a9f25e5bcc7a8fcac4019d7baa9328bc`.
+Lane A has yet to apply the row to SV-002.
 
 > I authorize Lane A to update only §2.3.1 of `docs/v1/work-packets/SETUP-SPIKE-000/SV-002.md` for the B-162 parent.
 > This is a limited exception to [D-479 item 6](../v1/V1-DECISION-REGISTER.md#L31530).
