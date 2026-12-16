@@ -5147,3 +5147,25 @@ Use the [retained extracts](artifacts/B-162/line-51/extracts.json) for the hando
 The collision checks identify D-491, §5.14e314 and slot 50 at H:221–223 and K:257–259. They do not record a decision.
 The [edit receipt](artifacts/B-162/line-51/edit-receipt.json) identifies the unstaged D-490 text at W:31988, 31990 and 31998.
 Keep that text unchanged as evidence. Do not file it.
+
+## Lane B review of B-162 tracker coverage (2026-12-16)
+
+**Phase 1 — Intake and routing only.** Review B-162 before assigning its work to an order group.
+[D-364 item 6](../v1/V1-DECISION-REGISTER.md#L24187) puts history with no SM05 dependency in O5.
+B-162 also contains readiness work. An O5 history row alone cannot account for it.
+
+### Parent finding
+
+At `fc57623bd1d08a7f137bbe8a9dd03d8586f6d61c`, the B-162 header was Open with no independent verification.
+The [Gate 2 tracker](../v1/work-packets/SETUP-SPIKE-000/SV-002.md#L178) had 107 rows and no B-162 parent row.
+Section 3.3 had 28 child keys. None belonged to B-162.
+An in-memory [clearance test](../../scripts/checks/closure-readiness.mjs#L375) reported the missing entry. The actual claim remains `no`.
+
+### Dependencies and return evidence
+
+1. **Judge — Q2.** Authorize the protected `SV-002.md` path before Lane A changes it. Use the existing [G10 map](artifacts/B-162/task2-v1-sm05/r5/g10-map-r5.md#L25).
+2. **Lane A — Parent first.** At a current commit, propose one B-162 parent row. Give its order, scope, clearance and reason. Account for the delivery controls in the parent unless a valid child key applies.
+3. **Lane A — Children.** Trace pipeline readiness to `V1-SM05`. Keep the [Q10 proposals](artifacts/B-162/task2-v1-sm05/r5/g10-map-r5.md#L31) for T-1, T-2 and U0a–U0c with the FR-15 review for `V1-SM07`. The Judge has not approved those deferrals. Do not use proposal labels as tracker keys.
+4. **Lane B — Review the return.** Check the parent and each applicable key against §§2.2 and 3.3. Require a readiness-to-completion receipt for each SM05 obligation. For each non-SM05 closure, require independent verification or the Judge's recorded reason. Repeat the clearance test and confirm that B-162 is no longer missing.
+
+**Approve** the intake finding. **Defer** tracker changes and clearance. Keep B-162 Open.
