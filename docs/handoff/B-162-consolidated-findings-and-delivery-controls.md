@@ -4978,6 +4978,113 @@ Lane B filed its receipt after the Judge accepted the timing gap: Codex rollout 
 
 **Return condition.** Lane B Level 1 and Lane C Level 2 review the F1 to F9 corrections. Each receipt and filing commit, this one included, falls in the actual P2 range, which is bound under its own delivery release.
 
+## Lane B tracking note for Lane A — AU:1073 evidence gaps (2026-12-15)
+
+### 1. Decision and effect
+
+**B-162 stays Open.** This note records the evidence gap. The Judge retains authority over grading and release.
+
+The reviewer cannot trace AU:1073 from this handoff to the original input or the code that formatted it.
+The reviewer had to request Windows shadow copies and search for an old application package.
+These extra steps need administrative access. Both checks stopped before the reviewer could examine the evidence.
+
+**Source boundary.** Lane B checked tracked files under `docs/` at `9145e6fd6932139db074cef74092b4116d4e8d08`.
+The search found no match for `AU:1073`, `S:213`, `D-490` or the thread ID below.
+The Judge's B-162 instructions and the earlier access receipt in this conversation supply the case details.
+This result does not establish that the original records are lost.
+
+### 2. What the checks established
+
+| Check | Expected result | Earlier result and limit |
+|---|---|---|
+| C: shadow copy | Find the composer entry in one snapshot taken before the system framed AU:1073. | The volume lookup succeeded. Enumeration failed with `0x80131500`. A later permission probe used `AND ID IS NULL`. It returned `0x80041014` (WMI initialization failure). The cause is unknown. The probe did not list snapshots. |
+| Historical build | Identify the signed package and the exact formatting rule for the turn. | Windows denied directory listing at `C:/Program Files/WindowsApps/Deleted` with `0x80070005`. The check stopped there. The other two stores remain unchecked. |
+
+The earlier session had no effective administrator role, backup operator role or backup privilege.
+Lane B read back the access results. No check read the database, the turn, the archive or the serializer.
+No source parse started. An access failure gives no evidence that a source is absent.
+
+**Recovery script outside Git.** `C:/CoWork/outputs/B162-ReadOnly.ps1` has 22,894 bytes.
+Its SHA-256 is `bdc38040148eeac991bdfe66d77245112ce33ad8b34fe274748d7992998a8e41`.
+The earlier syntax checks passed. Lane B did not run the script.
+It requires the original turn as input before it can select a snapshot.
+It also requires a clause location and an independently reviewed rule for the comparison.
+A match with a supplied prediction alone cannot prove which rule the application used.
+
+**Saved text — Match confirmed on 2026-12-16.** Read records 1071, 1072 and 1074 to identify the turn.
+The thread is `01a26f0b-d2d9-75a3-ad19-76e8093ddb4a`. The turn is `01a27537-7f1c-7622-8e42-145575a0adc6`.
+Use `C:/Users/rober_24syk4j/.codex/` as the source root.
+
+| Source | Record and field | Result |
+|---|---|---|
+| AU | `sessions/2026/12/13/rollout-2026-12-13T18-56-15-01a26f0b-d2d9-75a3-ad19-76e8093ddb4a.jsonl:1073#/payload/content/0/text` | Saved user message at `2026-12-14T15:41:41.222Z`. |
+| Thread history | `thread_history_1.sqlite`, `thread_items.rowid=138348`, `item_json#/content/0/text` | Same thread, turn and text. The item ID is `01a27537-7fe5-7870-9641-e83a5106ed4d`. |
+
+Each decoded text field contains 1,232 UTF-8 bytes. SHA-256 for both fields is `3457bb8ec4c91c8abd1506638e3192eb2318e9cd24441e1e3d1eba3279846732`.
+The SQLite `item_json` value contains 1,461 bytes. Its SHA-256 is `cf42a1e6cb8e971f933bdcfa36a4874ac25293e236b015f61d97dc73c511fd04`.
+The AU file revision has 4,086,426 bytes and SHA-256 `6e91624b484d4953d4ed762f2f3fba904bf1d44e0b29e3da98614ebb5f79909b`.
+
+**Event order.** `sessions/2026/12/14/rollout-2026-12-14T21-32-55-01a274c1-9c1c-77e0-9a9e-cd1d4c112c23.jsonl:684#/payload/content/0/text` (WL:684) has 7,875 UTF-8 bytes.
+Its SHA-256 is `d48a6957b4faadf2811a98ccb8681c84d5154d7b4122393026b2c8bd50f42a55`.
+WL:684 occurred at `2026-12-14T15:40:48.696Z`, 52,526 ms before AU:1073. The source relationship remains open.
+Use AU:1079 for wording only. Neither the saved text nor the event order proves the original input before framing.
+
+### 3. Evidence still required
+
+**Original input and time.** Use the AU thread and turn identified in section 2.
+
+1. Identify the approved source of the original turn bytes. Supply the exact turn link and record key.
+2. Identify the fields for the thread, turn, link, text and framing time. Give the time with its UTC offset.
+3. Preserve each line ending and backslash. Do not reconstruct the input from displayed text.
+
+**Composer entry.** The failed locator was `root/cimv2:Win32_ShadowCopy.VolumeName=\\?\Volume{2e2c5b6b-ce79-4e19-8869-b17ab78022d1}\`.
+The target is `C:/Users/rober_24syk4j/.codex/.codex-global-state.sqlite`.
+The Judge supplied the expected entry SHA-256 `faa90dc698d5e5ac4c15be62211e945dec918f2320d9f5a58be9f80053878e4c`.
+
+1. For an authorized recovery, identify the existing C: copies. Inspect only one eligible copy through its snapshot device.
+2. Give the snapshot ID, device, time with UTC offset and exact time field or command.
+3. Give the table, record key, field, byte count and measured SHA-256. Compare the digest with the expected value.
+4. If the copy proves only that the entry existed then, report an **upper bound on capture time**.
+
+**Serializer.** The target is `OpenAI.Codex_2p2nqsd0c76g0`, build `26.1209.5187.0`.
+The two unchecked stores are `C:/ProgramData/Microsoft/Windows/AppRepository` and
+`C:/ProgramData/Packages/OpenAI.Codex_2p2nqsd0c76g0`.
+
+1. Identify the full package, original store path and retrieval method. Supply the archive SHA-256, publisher, signer and trust result.
+2. Give the packaged member path, revision, symbol, line or byte range and SHA-256 of the exact clause bytes.
+3. Apply that clause to the original hard break and literal trailing backslash. Report the result for each.
+
+### 4. Proposed prevention and return route
+
+**Request to Lane A for review.** Add a source reference when the workflow first captures evidence.
+Use this handoff to track each open item. Use the [B-162 artifact folder](artifacts/B-162/) for approved receipts after release.
+The [earlier P1 receipt](#lane-b-attributed-p1-retrieval-receipt-2026-11-28) shows how to link a manifest to a retrieval result.
+Its scope does not cover this turn.
+
+1. At capture, identify the source custodian, stable locator, record key, time field, UTC offset, byte count and SHA-256.
+2. At build identification, link the package identity and signed archive receipt to the exact serializer revision and clause.
+3. At review, test whether another reviewer can retrieve each approved source and reproduce the comparison from those references.
+4. If a reference fails, record the missing field, responsible party if known, access limit and next phase. Keep the item open.
+
+For any later authorized check, stop that check at the first access failure. Give the exact path and limit.
+For a parse failure, give the exact locator and error count. Keep source bodies and raw diagnostics in memory.
+Read back the retained receipt before reporting verification. Do not put private turn text, databases or packages in Git.
+
+### 5. Disposition and follow-up
+
+Preserve all prior scores, verdicts, Stops and holds. The [Judge instruction](#2-judge-instruction) governs number reuse.
+Keep NLC MCP inactive. This note grants no execution or verification authority.
+
+| Item | Verdict | Follow-up phase and return condition |
+|---|---|---|
+| Proposed capture and tracking change | Defer | Lane A workflow review. Identify how reviewers can retrieve both sources from project references. |
+| Turn and composer entry | Defer | Evidence acquisition. Return the original turn reference, framing time and dated entry match. |
+| Historical build | Defer | Serializer review. Return the trusted package evidence and both clause results. |
+| AU:1073 strict measurement | Defer | Strict measurement review. Assess the time bound and formatting evidence together. |
+| Same-turn measurement | Defer | Separate measurement review. Supply independent evidence for this requirement. |
+| S:213 | Defer | Judge review. Keep S:213 Pending. |
+| Further recording, delivery and propagation | Defer | Obtain a separate Judge release. Keep the receiver answer and verification fields unchanged. |
+
 ## B-162 line 51 and handover evidence (2026-12-16)
 
 ### 1. Parent task — Keep the evidence in B-162
