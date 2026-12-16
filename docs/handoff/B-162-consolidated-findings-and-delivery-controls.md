@@ -5169,3 +5169,32 @@ An in-memory [clearance test](../../scripts/checks/closure-readiness.mjs#L375) r
 4. **Lane B — Review the return.** Check the parent and each applicable key against §§2.2 and 3.3. Require a readiness-to-completion receipt for each SM05 obligation. For each non-SM05 closure, require independent verification or the Judge's recorded reason. Repeat the clearance test and confirm that B-162 is no longer missing.
 
 **Approve** the intake finding. **Defer** tracker changes and clearance. Keep B-162 Open.
+
+### Q2 — Draft Judge authorization for the B-162 parent
+
+**Lane B proposal only.** The Judge has not issued this instruction. Filing this draft does not change SV-002.
+
+> I authorize Lane A to update only §2.3.1 of `docs/v1/work-packets/SETUP-SPIKE-000/SV-002.md` for the B-162 parent.
+> This is a limited exception to [D-479 item 6](../v1/V1-DECISION-REGISTER.md#L31530).
+> Use the proposed row below. Insert it once after B-154 in group O0. Keep the Gate 2 claim at `no`.
+> Preserve all other rows, child keys, receipts and holds. Do not change B-158 or B-163.
+>
+> Before editing, check the header, tracker and child keys at a named commit that includes the latest handoff dispositions.
+> Stop and report any existing B-162 row, new child key or change to the proposed basis.
+> Preserve the existing `Derived at` value. Recalculate it separately when the full tracker is reviewed.
+> Return the base commit, exact diff and check results to Lane B for Level 1 review and Lane C for Level 2 review.
+> I grant no authority to commit or push the tracker, close B-162, clear Gate 2 or start work on a feature.
+
+### Proposed SV-002 parent row
+
+| Entry | Order | Scope | Clearance | Basis |
+|---|---|---|---|---|
+| `B-162` | O0 | non-SM05 | open | Delivery controls and approval of `fbcddae` (B-162 lines 6 and 84–89). The header is Open. No independent verification or reasoned Judge acceptance covers this parent. Feature receipts remain separate. |
+
+[O0 covers controls](../v1/V1-DECISION-REGISTER.md#L24189). The scope applies only to the parent.
+Check pipeline readiness and the FR-15 proposals under [Dependencies and return evidence](#dependencies-and-return-evidence).
+Do not count this row as a receipt for either feature.
+
+**Lane B check at `088af3f42b973734c9605541ab7b3b89054b009d`.** A simulated claim with only this row added changed B-162 from unlisted to open.
+The row count rose from 107 to 108. Invalid rows stayed at zero. The derivation remained stale.
+For closure, require independent verification in the header at an existing commit or the Judge's recorded acceptance with a reason ([D-364 item 4](../v1/V1-DECISION-REGISTER.md#L24171)).
