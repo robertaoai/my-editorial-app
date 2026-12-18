@@ -31900,3 +31900,61 @@ It does not run commits 2a or 2b, edit a fragment, run a graph sync, change a ch
 | Build Spec, Inventory, `Modular_PRD`, function and technical specs, rule files, Phase Closure | Unaffected: no scope, artifact, rule or lane-state change |
 | Encyclopedia | Unaffected: no mapped concept changes |
 | Graphify and graph fragments | Graphify is affected by governed drift. Any fragment work and guarded synchronization require a separate `D-425` release. |
+
+## 5.14e312 `D-489` — `D-479` Traceability-Map Propagation Complete (`R2`); End of the `D-487` Item 5 `source-sweep` Provision; Forty-Eighth Intervening Entry Permitted
+
+**Authority.** The Judge issued the frozen act reproduced below in Codex session `01a228c0-3018-7f51-a211-3a5bd029561d`, user record `msg_01a22912-2ac2-7061-9fee-025a7a907975`, at `2026-11-30T04:49:46.178+08:00`: "This message is issuance of the frozen R2 Judge act only." The act text is the first fenced block of assistant record `msg_0d765de63bfa3da5016b0c8f74793087d091bb027190dfb89f` in the same session: 4,569 UTF-8 bytes, SHA-256 `e7becea5f94f9129220e68a41d970729092add881af424ca7b2bdfee2fd8e8a1`. The reproduced text keeps its drafting line "Issuance remains held."; the issuance record above is the issuance. The recording receipt retains the issued-act locator, the exact text pin and the separate recording release.
+
+**Number, section and ordinal check (`D-478` item 8).** At `9145e6fd6932139db074cef74092b4116d4e8d08`, Lane A searched for `D-489`, `5.14e312`, `slot 48` and `forty-eighth`, case-insensitively. It found zero tracked occurrences, including citations in `docs/`, zero history matches across refs and zero commit-message matches. `D-488`, `5.14e311` and `slot 47` occur only in authority commit `fe8249bc6c946bd66e4f665de1bd5d627a9cc0f9`, outside feature ancestry. Recheck before recording and retain the result.
+
+**0. Placement.** Item 0 of D-440 and D-441, as amended through D-487 and by D-488 item 0, is further amended to permit this one intervening entry: `D-489`, §5.14e312, slot 48, on `refs/heads/features/feature-V1-SM05`, immediately after D-487 and before the separate TCA r3 (J3) and J-C A1 entries.
+   - `D-488`, §5.14e311 and slot 47 stay with authority commit `fe8249bc6c946bd66e4f665de1bd5d627a9cc0f9` on `refs/heads/authority/d479-2b-adjacency`, outside feature ancestry. This entry does not incorporate it.
+   - Slots 42 and 43 remain unfilled.
+   - The stopped 10024 assignment of D-483 (§5.14e306, slot 42) and the D-484 hold are preserved.
+   - J1 and J2 keep their identities, text and transfer holds.
+   - This permission covers this placement only.
+
+````markdown
+## Draft 1 — Judge act for `R2` traceability-map closure
+
+**Issuance remains held.**
+
+### Layer 1 — Decision
+
+On issuance, I accept the completed `D-479` propagation of `docs/governance/requirements-traceability-map.md` §6.1. Commit `2a` re-pointed the rows to the new V1 slots. Verified commit `2b` retains the resulting map blob. [D-479 tier disposition](C:/robertaoai/my-editorial-app/docs/v1/V1-DECISION-REGISTER.md:31571)
+
+The map closure takes effect when Lane A records this act under a separate recording release. At that point, the named `D-487` source-sweep provision ends. Preserve the retained checks and their reported failures. The `D-488` acceptance covers the two bound `2b` source checks only. The crosswalk keeps its separate governance disposition. [D-487 closure condition](C:/robertaoai/my-editorial-app/docs/v1/V1-DECISION-REGISTER.md:31879) · [R2 sequence](C:/robertaoai/my-editorial-app/docs/handoff/B-162-consolidated-findings-and-delivery-controls.md:3936) · [D-488 execution acceptance](C:/Users/rober_24syk4j/.claude/projects/C--robertaoai-my-editorial-app/aa7b38da-21d2-4e1b-8337-87e3570dadca.jsonl:398)
+
+### Layer 2 — Verified predecessor
+
+| Item | Exact binding |
+|---|---|
+| Worktree and ref | `C:/robertaoai/my-editorial-app` on `refs/heads/features/feature-V1-SM05` |
+| Recorded `2b` and result tree | `9145e6fd6932139db074cef74092b4116d4e8d08` and `8b5e94efca60d5f99e01c54a9197fe0d12ae4842` |
+| Sole parent `2a` and parent tree | `acc3e17a974b3a13f875b474b45759f7de2ac4ba` and `662e0cb76b01048d7bf111569420bced8de4e953` |
+| Map at `2b` | Blob `761e989d88a21cd9d71dfa336909cfa64b899469`. Last change at `2a`. |
+| Recording manifest | 1,043 bytes, 11 entries, SHA-256 `84c38c0599cb45cf94d5d2b10f1fd8631547685835652eb3fe30a66546f14de8`. [Recording manifest](C:/CoWork/outputs/D-479-2b-record-1130-acc3e17/SHA256SUMS) |
+| Candidate manifest | 586 bytes, seven entries, SHA-256 `a2afe2e1df47426a3967d77c11158997d1273942cb0d94b0a7568b53a9253922`. [Candidate manifest](C:/CoWork/outputs/D-479-2b-date-reseal-2026-11-30-acc3e17/seal/SHA256SUMS) |
+| Lane B Level 1 on recorded `2b` | **Approve-with-conditions.** Record `msg_0d765de63bfa3da5016b0c7cca370087d094a2fa248bc90f5b`. Decoded `payload.content[0].text` is 6,567 UTF-8 bytes. SHA-256 `e33f8eb5151514a9c0b53ac4b10c1fed229bda85e016598d8edaae6cdc8d2a16`. [Lane B receipt](C:/Users/rober_24syk4j/.codex/sessions/2026/11/30/rollout-2026-11-30T03-20-13-01a228c0-3018-7f51-a211-3a5bd029561d.jsonl:176) |
+| Lane C reaffirmation issuance | Judge record `msg_01a228d7-fa70-7f12-93a0-0c1d1e014e83` at `2026-11-30T03:46:12.720+08:00`. [Explicit issuance](C:/Users/rober_24syk4j/.codex/sessions/2026/11/30/rollout-2026-11-30T03-20-13-01a228c0-3018-7f51-a211-3a5bd029561d.jsonl:227) |
+| Lane C Level 2 reaffirmation | **Approve-with-conditions**, posted at `2026-11-30T04:23:30+08:00`. Decoded `content` is 29,905 UTF-8 bytes. SHA-256 `a00a3a0aee4310706ed78b528b1144606d23e6ea08e9a30774d219e8680f962c`. [Lane C receipt](C:/Users/rober_24syk4j/.gemini/antigravity/brain/ebb1dfd2-b296-4c88-9a77-29ef0e794246/.system_generated/logs/transcript_full.jsonl:102) |
+
+### Layer 3 — Placement, verification, and limits
+
+Require an express Judge placement decision for the `R2` entry under the intervening-entry sequence of `D-440` and `D-441`, as amended. Bind the decision number, section, ordinal, ref, and position before recording. Preserve `D-487` at slot 46 and `D-488` at slot 47 on its designated authority ref. Preserve the reserved entries at slots 42 and 43, the stopped `D-483` assignment, the `D-484` hold, and the J1 and J2 holds. [D-487 placement](C:/robertaoai/my-editorial-app/docs/v1/V1-DECISION-REGISTER.md:31801) · [D-488 placement](C:/CoWork/outputs/D-488-authority-b356575/worktree/docs/v1/V1-DECISION-REGISTER.md:31908)
+
+Before recording, verify both predecessor manifests, their members, their required coverage, and the receipt pins under Layer 1 of the separate recording release. Apply the stop conditions in Layer 4 of that release. If a stop condition occurs, report the exact locator, expected value, and observed condition.
+
+The Register is the sole edit for this closure. Treat any resulting graph drift under the separate guarded `D-425` route. The closure receipt must identify the `R2` commit, its sole parent, result tree, Register blob, and check evidence. Keep all inherited holds in force. [D-428](C:/robertaoai/my-editorial-app/docs/v1/V1-DECISION-REGISTER.md:27803) · [Inherited holds](C:/robertaoai/my-editorial-app/docs/v1/V1-DECISION-REGISTER.md:31881)
+````
+
+### Tier applicability (`D-54`)
+
+| Tier | Disposition |
+|---|---|
+| Decision Register | This entry only. It records the map closure under `D-487` item 6 and ends the `D-487` item 5 provision. |
+| `docs/governance/requirements-traceability-map.md` | Unaffected by this recording. Blob `761e989d88a21cd9d71dfa336909cfa64b899469` from `D-479` commit `2a` is retained. |
+| `docs/governance/factory-route-operation-crosswalk.md` | Unaffected by this recording. Blob `6ef07f8d54cd560a6c0a947037274a2f3ed196b7` is retained. Its governance disposition follows its own route. |
+| Build Spec, Inventory, `Modular_PRD`, function and technical specs, rule files, Phase Closure | Unaffected: no scope, artifact, rule or lane-state change |
+| Encyclopedia | Unaffected: no mapped concept changes |
+| Graphify and graph fragments | Graphify is affected by governed drift. Any fragment work and guarded synchronization require a separate `D-425` release. |
