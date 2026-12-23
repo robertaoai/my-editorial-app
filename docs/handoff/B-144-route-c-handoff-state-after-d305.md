@@ -87,3 +87,18 @@ Lane A's answer is preserved. The source header moves from Applied to Verified f
 
 - **No-Scope-Reopened:** true
 - **Annotated-At-Commit:** bf707e8085490404efbcb35462b589606adb7249
+
+## Terminal annotation record
+
+- **Current-Resolution:** Verified
+- **Annotation-Type:** cross-reference
+- **Annotation-Act:** Lane B, 2026-12-23. The Judge requested reconciliation of external C-006 in Codex session `01a29201-237e-7871-be3e-9792fd1b2401`, line 12565. See [B-163](B-163-lane-a-push-follow-up.md#L118) and [D-478 item 7](../v1/V1-DECISION-REGISTER.md#L31460).
+
+  **Source.** `C:/CoWork/outputs/C-006-route-c-loader-diagnostic-reconciliation.md`, lines 11–18, 37–45 and 59, 4,166 bytes, SHA-256 `788d0a025466ec7a6bea6986439944c5e7e7b456bf590d69a85a1e43f27919b6`.
+
+  **Missing credit.** The Lane C copy matches the C-006 blob at local commit `f4a861dc055e07ee1849941d00f320b4436d33f6` outside the feature history. It names `f0cb49d` as the revision read and credits both Lane B proposal reviews, `f0cb49d` and `73c6a7f`. The [feature filing](C-006-route-c-loader-diagnostic-reconciliation.md#L17) at `e6538f8` cites the read at `30ffafd` and omits that credit. These are the two passes in the [preceding annotation](B-144-route-c-handoff-state-after-d305.md#L76).
+
+  **Review boundary.** Lane C explicitly excluded the B-143 re-examination and the SV-002 Route C Level 2 review from the proposal review. [D-309](../v1/V1-DECISION-REGISTER.md#L21770) supplies the later evidence for both. [Lane C's verification](C-006-route-c-loader-diagnostic-reconciliation.md#L44) covers Lane A's recording. Neither copy transfers the lane lock or expands B-144's verification.
+
+- **No-Scope-Reopened:** true
+- **Annotated-At-Commit:** 358153a8828a787b9249cdc46574421b86fe536f
