@@ -376,3 +376,25 @@ source corrections. No additional feature or duplicate handoff is introduced.
 |---|---|---|
 | B-139 own scope, P11-G1–G4 and D-376 transfer disposition | Approve | Phase 1 — independently Verified; Lane A records the existing row receipts |
 | Receiving items 4–6 and whole Gate 2 | Defer | Phase 1 → Gate 2 — existing owners complete their own evidence; no construction authorization |
+
+## Terminal annotation record
+
+- **Current-Resolution:** Verified
+- **Annotation-Type:** cross-reference
+- **Annotation-Act:** Lane B, 2026-12-23. The Judge requested reconciliation of the external copies in Codex session `01a29201-237e-7871-be3e-9792fd1b2401`, line 12322. See [B-163](B-163-lane-a-push-follow-up.md#L98).
+
+  **Source.** `C:/CoWork/outputs/B-139-b138-follow-on-context-review-evidence-and-gates.md`, lines 15–41, 8,646 bytes, SHA-256 `ba458b6e32e6f790ba4a9c70e29cfe74dbcdec1cf0fdf4a8252221e1528d4cca`. The external review concerns B-138 at `c07467a`. The feature branch first filed this B-139 at `970ac9a` for the scope above.
+
+  **Attribution.** The external review attributes the claim that all Open items were mapped to a Lane C proposal. Lane A acknowledged receipt only. At `c07467a`, SV-002 §2 grouped the remaining items under “no intersection shown”. That wording did not prove an individual assessment. [B-138](B-138-sv002-context-and-backlog-gate-review.md#L215) already raised the gap. [D-266 item 8](../v1/V1-DECISION-REGISTER.md#L19559) assigned the audit to SV-002 §2.1 using the live headers.
+
+  **Disposition of the four proposals.**
+
+  1. **Review roles.** [D-266](../v1/V1-DECISION-REGISTER.md#L19540) retained one independent `Verified-By` field. Sequential reviews did not establish a two-signature rule. The draft's proposed change would have required a Judge decision and aligned SOP, template, checks and fixtures.
+  2. **Instruction loading.** The context review raised a duplicate-loading hypothesis. [D-326](../v1/V1-DECISION-REGISTER.md#L22615) proved import expansion. [D-327](../v1/V1-DECISION-REGISTER.md#L22655) proved silent failure for a missing path. Neither result proves duplication or token savings. [D-337](../v1/V1-DECISION-REGISTER.md#L23135) records the later rule and checker changes.
+  3. **Graphify.** [D-266 item 4](../v1/V1-DECISION-REGISTER.md#L19549) kept the user-profile skill external. The proposal to copy it into the repository raised source, version, licence and update questions. It supplied no proof that a copy would correct discovery. The same D-337 change retired the separate repository rule file.
+  4. **Ripwire.** The [Windows asset and expected digest](../v1/work-packets/SETUP-SPIKE-000/SV-002.md#L687) describe trial inputs. The draft also asked for the actual digest, CLI and MCP observations, results for both consumers, a profile removal path and SQL fallback evidence. [D-362](../v1/V1-DECISION-REGISTER.md#L24062) kept trial selection and download permission separate.
+
+  The [D-376 disposition](../v1/V1-DECISION-REGISTER.md#L24936) stands. Items 4–6 of the original answer retain their receiving owners. This annotation adds no setup gate or completion claim.
+
+- **No-Scope-Reopened:** true
+- **Annotated-At-Commit:** bf707e8085490404efbcb35462b589606adb7249
