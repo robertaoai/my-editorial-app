@@ -141,3 +141,20 @@ Lane A's answer is preserved. The source header moves from Applied to Verified f
 - **Annotation-Act:** Judge's 2026-10-03 Lane A incident-remediation request; B-154 delivery correction at 1a242890bc79a8d22a400c612d298afd0103ba0f; Lane B independent verification under D-364 item 4
 - **No-Scope-Reopened:** true
 - **Annotated-At-Commit:** 1a242890bc79a8d22a400c612d298afd0103ba0f
+
+## Terminal annotation record
+
+- **Current-Resolution:** Verified
+- **Annotation-Type:** cross-reference
+- **Annotation-Act:** Lane B, 2026-12-23. The Judge requested reconciliation of external C-008 in Codex session `01a29201-237e-7871-be3e-9792fd1b2401`, line 12565. See [B-163](B-163-lane-a-push-follow-up.md#L118) and [D-478 item 7](../v1/V1-DECISION-REGISTER.md#L31460).
+
+  **Source.** `C:/CoWork/outputs/C-008-sv2-u02-combined-report-independent-review.md`, lines 9–12, 55–75 and 89–103, 12,268 bytes, SHA-256 `04ba38558000c3ec057ce15ea37747cffb391136ffad33d10b620a4c07ebb01d`.
+
+  **Filing comparison.** The Lane C review body matches the first filing at `45a702154d3b8691ad034bcc9a7c11de22fec159`. The external copy adds ` Acknowledged` to line 9 and one final CRLF. There is no missing review item. Use [Lane A's answer](C-008-sv2-u02-combined-report-independent-review.md#L9) at `73ce1ff` and the recorded supplement for the receiver's disposition.
+
+  **Evidence limits.** The 46,080-byte display limit in the early review has no supporting run here. Keep the observed 800-line first read separate from the 12,000-character design target. [F2 and F4](C-008-sv2-u02-combined-report-independent-review.md#L152) record the withdrawn correction and the earliest retained observation. The onset remains unknown. [SV-002](../v1/work-packets/SETUP-SPIKE-000/SV-002.md#L1073) accounts for the omitted 187-byte comment run containing G53 and the final newline.
+
+  **Loader scope.** [D-325](../v1/V1-DECISION-REGISTER.md#L22574) established the 24,000-byte per-file limit and excluded byte crowd-out. The missing `always_on` setting alone did not prove discovery of `graphify.md`. [D-331](../v1/V1-DECISION-REGISTER.md#L22841) distinguishes the IDE agent's mid-line cut from Agent Manager's 23,962-byte cut. The early whole-line claim cannot apply to both.
+
+- **No-Scope-Reopened:** true
+- **Annotated-At-Commit:** 358153a8828a787b9249cdc46574421b86fe536f
