@@ -1,0 +1,64 @@
+{
+ "rollout": {
+  "file": "C:/Users/rober_24syk4j/.codex/sessions/2026/12/15/rollout-2026-12-15T00-14-00-01a27555-1799-7722-92a6-ce57f968592f.jsonl",
+  "bytes": 905298,
+  "sha256": "a069a9893f426eff92b5e110246240d232a848c22b1f7dfa4b2a0506449c885f",
+  "segments": 173
+ },
+ "r48": {
+  "field": "/payload/input",
+  "callId": "call_f53cc35544cd44278914d2cabb2241bf",
+  "turnId": "01a27555-37b8-7b41-816f-f574e6d0ff46",
+  "inputBytes": 1238,
+  "templateLiteralCharOffsets": [
+   38,
+   1155
+  ],
+  "templateRawBytes": 1116,
+  "decodeMethod": "JS template-literal cooking of the single backtick span",
+  "decodedBytes": 1114,
+  "decodedSha256": "d6724568fb090114b5d06d8271b74fe48fb1da472f52679bc203e0835366436d",
+  "decodedEqualsR50Command2": true
+ },
+ "r50": {
+  "field": "/payload/item/aggregated_output",
+  "turnId": "01a27555-37b8-7b41-816f-f574e6d0ff46",
+  "itemType": "CommandExecution",
+  "command2Bytes": 1114,
+  "command2Sha256": "d6724568fb090114b5d06d8271b74fe48fb1da472f52679bc203e0835366436d",
+  "parsedCmdEqualsCommand2": true,
+  "outputBytes": 1851,
+  "outputSha256": "f685453c8954ab294623d8ea2f254e5b91da94fe4f661f7624b790905fc06be1",
+  "nonblankLines": 18,
+  "exitCode": 0,
+  "matchesJudgePin": true
+ },
+ "r51": {
+  "field": "/payload/output/1/text",
+  "callId": "call_f53cc35544cd44278914d2cabb2241bf",
+  "turnId": "01a27555-37b8-7b41-816f-f574e6d0ff46",
+  "textBytes": 1903,
+  "textSha256": "f9b1932025f2b31ea78fb7c4a18a76077586831b0d42f111e6b904e3dc3c14a0",
+  "matchesJudgePin": true
+ },
+ "binding": {
+  "callId48eq51": true,
+  "turnId48eq50eq51": true
+ },
+ "judgeIssuance": {
+  "file": "C:/Users/rober_24syk4j/.claude/projects/C--robertaoai-my-editorial-app/7d339027-4dae-48b0-a61a-d6e5d7e417c8.jsonl",
+  "line": 508,
+  "uuid": "63195f42-f8cb-4dc7-b991-9bfa9d9be9b0",
+  "type": "user",
+  "promptSource": "sdk",
+  "userType": "external",
+  "toolUseResult": false,
+  "contentBlocks": [
+   "text",
+   "text"
+  ],
+  "timestamp": "2026-12-15T11:30:01.016Z",
+  "lineBytesInclLF": 4181,
+  "lineSha256InclLF": "45e72ac9e494d293197bd8b33ab897b32af08142cacea73b6b6daf422e5bbf9e"
+ }
+}
