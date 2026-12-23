@@ -66,3 +66,24 @@ Lane A's answer is preserved. The source header moves from Applied to Verified f
 - **Annotation-Act:** Judge's 2026-10-03 Lane A incident-remediation request; B-154 delivery correction at 1a242890bc79a8d22a400c612d298afd0103ba0f; Lane B independent verification under D-364 item 4
 - **No-Scope-Reopened:** true
 - **Annotated-At-Commit:** 1a242890bc79a8d22a400c612d298afd0103ba0f
+
+## Terminal annotation record
+
+- **Current-Resolution:** Verified
+- **Annotation-Type:** cross-reference
+- **Annotation-Act:** Lane B, 2026-12-23. The Judge requested reconciliation of the external copies in Codex session `01a29201-237e-7871-be3e-9792fd1b2401`, line 12322. See [B-163](B-163-lane-a-push-follow-up.md#L98).
+
+  **Source.** `C:/CoWork/outputs/B-144-route-c-d304-proposal-review.md`, lines 15–26 and 40–50, 8,962 bytes, SHA-256 `3804f82564dcd3f3f6dd30cfda6f801d58de149ed5e4f0587929d4d47fc97076`. The external file matches local commit `73c6a7fa99f4faed08a1c561bbb7040b1ec6c8aa`, the second pass after `f0cb49d`. These commits are outside the feature branch history. The branch filed this B-144 at `89d0169` to correct the C-005 operator note.
+
+  **Limits of the earlier evidence.**
+
+  1. **Build identity.** The first pass reported IDE `2.5.5` and service `2.17.0.0`. The second challenged the claim that both were unchanged since the runs. D-304 established that history only for the service. [D-305](../v1/V1-DECISION-REGISTER.md#L21603) supplied the missing host dates for both files. The D-307 correction stands.
+  2. **Probe scope.** [D-304](../v1/V1-DECISION-REGISTER.md#L21551) accounts for SQLite page pointers in the byte comparison. Earlier truncation markers do not establish the same line-329 cut for every conversation in this workspace. D-304 states that some workspace paths were unchecked. The carry-over check covered only the stores examined. [C-006](C-006-route-c-loader-diagnostic-reconciliation.md#L24) records a possible shell path risk. It establishes no general PowerShell pipe failure.
+  3. **Later measurements.** [D-325](../v1/V1-DECISION-REGISTER.md#L22574) established a per-file 24,000-byte limit and excluded byte-budget exhaustion for the missing `graphify.md`. Activation and discovery remained alternatives. [D-331](../v1/V1-DECISION-REGISTER.md#L22841) distinguishes the IDE agent's mid-line cut from Agent Manager's 23,962-byte cut.
+
+  **Filing and review.** The two passes reviewed a proposed C-006. The draft needed the initial “raised by Lane C” audit wording, the revision read and a `Blocks` field limited to acknowledgement. Lane C had its own filing authority under D-272. Lane A's Level 1 re-score and the later [Lane C receipt verification](../v1/V1-DECISION-REGISTER.md#L21732) were separate acts. [D-309](../v1/V1-DECISION-REGISTER.md#L21770) records B-143 re-examination and B-145 Route C Level 2 review separately. The Judge checked SV2-DOD-03 under [D-362](../v1/V1-DECISION-REGISTER.md#L24044).
+
+  The original verification remains limited to Lane A's dated C-005 correction. This annotation changes no C-series record or gate.
+
+- **No-Scope-Reopened:** true
+- **Annotated-At-Commit:** bf707e8085490404efbcb35462b589606adb7249
