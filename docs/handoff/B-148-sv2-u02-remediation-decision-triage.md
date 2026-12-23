@@ -71,3 +71,22 @@ Lane A's answer is preserved. The source header moves from Applied to Verified f
 - **Annotation-Act:** Judge's 2026-10-03 Lane A incident-remediation request; B-154 delivery correction at 1a242890bc79a8d22a400c612d298afd0103ba0f; Lane B independent verification under D-364 item 4
 - **No-Scope-Reopened:** true
 - **Annotated-At-Commit:** 1a242890bc79a8d22a400c612d298afd0103ba0f
+
+## Terminal annotation record
+
+- **Current-Resolution:** Verified
+- **Annotation-Type:** cross-reference
+- **Annotation-Act:** Lane B, 2026-12-23. The Judge requested reconciliation of external C-009 in Codex session `01a29201-237e-7871-be3e-9792fd1b2401`, line 12565. See [B-163](B-163-lane-a-push-follow-up.md#L118) and [D-478 item 7](../v1/V1-DECISION-REGISTER.md#L31460).
+
+  **Source.** `C:/CoWork/outputs/C-009-sv2-u02-analysis-consolidation-and-gap-remediation.md`, lines 8–21 and 38–55, 4,953 bytes, SHA-256 `029e326b7806ffd02c81ad54d7b344db5f22824910eda9360e7fc0bb82c64109`.
+
+  **Two records.** The external Lane C proposal cites `45a7021` as its read revision. [C-008](C-008-sv2-u02-combined-report-independent-review.md#L28) absorbed the withdrawn proposal before acceptance. The [filed C-009](C-009-sv2-u02-remediation-triage-review.md#L9) at `ead012a` records concurrence with B-148. The draft acknowledgement and raiser name supply no independent verification. [D-319](../v1/V1-DECISION-REGISTER.md#L22241) records Lane A's byte count.
+
+  **Cut location.** External line 21 assigns the lost tail to Codex. The [7,958 missing bytes](B-148-sv2-u02-remediation-decision-triage.md#L28) include 3,412 shared bytes, the newline after line 329 and 4,545 Codex bytes. Lane C lost shared instructions too.
+
+  **Remedies.** [D-324](../v1/V1-DECISION-REGISTER.md#L22488) selected composition. [D-337](../v1/V1-DECISION-REGISTER.md#L23135) records one shared core, the Claude import, the Lane C file and a check that excludes HTML comments. The proposed `generate-rules.js` was not selected. [D-325](../v1/V1-DECISION-REGISTER.md#L22574) resolved the per-file question. [Skill trim, paging and the end cue](../v1/work-packets/SETUP-SPIKE-000/SV-002.md#L1358) have a separate packet.
+
+  **Delivery evidence.** The proposed build gate and the label `SV2-U02-C-R3` prove no run. Use [D-356](../v1/V1-DECISION-REGISTER.md#L23810) for the activation and adherence follow-up and [D-362](../v1/V1-DECISION-REGISTER.md#L24044) for the delivery and review evidence that closed SV2-DOD-03.
+
+- **No-Scope-Reopened:** true
+- **Annotated-At-Commit:** 358153a8828a787b9249cdc46574421b86fe536f
