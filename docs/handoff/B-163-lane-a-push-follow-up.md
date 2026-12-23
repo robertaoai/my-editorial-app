@@ -95,3 +95,26 @@ Keep receiver access open, including access to the complete frozen brief, intake
 | Historical push-check compliance | **Defer** | Establish whether the issued conditions required the full consistency check. Retain the line-429 disclosure. |
 | Filing, unit application and acceptance | **Defer** | Use the exact filing decision, bounded unit acts and existing independent reviews. |
 | Custody, graph work, closure and further delivery | **Defer** | Preserve the open evidence gaps and all recorded holds. |
+## Lane B follow-up — D-489 delivery correction and cleanup review
+
+The Judge authorized this Lane B append and a separate one-file push to `features/feature-V1-SM05`. The review basis is `4c989dbb7128e267bb6552e994e63f3e8fad2368`. The frozen Lane A r3 answer above ends before this heading.
+
+### Delivery correction
+
+Lane B withdraws the general handoff restriction implied by its Codex message of 2026-12-23 at 11:57:51 UTC (session `01a29201-237e-7871-be3e-9792fd1b2401`, line 11740). [D-489](../v1/V1-DECISION-REGISTER.md#L31948) limited the R2 closure edit to the Register. It imposes no restriction on later handoff files. The separate R2 push hold and the unpublished parent affected delivery on the shared branch.
+
+The Judge lifted the R2 push hold for `410e3e4` only. GitHub received the Register change `e3a1b0b..410e3e4`, then [B-164](B-164-editorial-brief-transfer-review.md) in `410e3e4..4c989db`. Each push advanced the branch by one commit and one file. B-164 has the same Git blob as the independent filing at `d7b3a2a`. A10 and formal acceptance remain open.
+
+Keep one bound handoff path per commit. The Judge permits a batch push for this cleanup. Preserve [D-478 attribution](../v1/V1-DECISION-REGISTER.md#L31457). Apply the [handoff procedure](README.md#L88) to the exact authorized range. Confirm the fresh base, ordered commits, owners, paths and destination. Stop on any extra commit or path. Fetch again and confirm remote equality. This B-163 filing has its own single-commit release.
+
+### Cleanup findings at the review basis
+
+Lane B compared six GitHub branches, 14 worktrees, local history and the external inventory cited in B-164. The feature branch contained 161 B-series and nine C-series entries. No previously tracked handoff path was missing. External versions can still contain different evidence.
+
+| Scope | Verdict | Follow-up phase |
+|---|---|---|
+| Numbering gaps | Reject duplicate filing | Preserve [B-105 under B-097](B-097-b071-terminal-return-protocol.md#L264), [B-149 as probe evidence](../v1/work-packets/SETUP-SPIKE-000/SV-002.md#L1710) and [B-160 as a reserved external plan](B-161-d470-canonical-filing-review.md#L38). |
+| External B-139 and B-144 | Defer | Lane B compares the distinct findings with the existing entries before any filing. |
+| External C-006, C-008 and earlier C-009 proposal | Defer | Preserve the historical worklogs under D-478 item 7. Reconcile the variants with Lane C. C-008 already absorbed the withdrawn proposal. |
+| B-162 evidence | Defer | Keep 18 draft custody paths, eight suite attempt records and 1,208 paths in the stopped portability package outside this filing. Resolve custody and qualification before import. |
+| Separate handoff delivery | Approve | Retain the two delivery records above. B-162 and B-163 stay Open. |
