@@ -118,3 +118,35 @@ Lane B compared six GitHub branches, 14 worktrees, local history and the externa
 | External C-006, C-008 and earlier C-009 proposal | Defer | Preserve the historical worklogs under D-478 item 7. Reconcile the variants with Lane C. C-008 already absorbed the withdrawn proposal. |
 | B-162 evidence | Defer | Keep 18 draft custody paths, eight suite attempt records and 1,208 paths in the stopped portability package outside this filing. Resolve custody and qualification before import. |
 | Separate handoff delivery | Approve | Retain the two delivery records above. B-162 and B-163 stay Open. |
+
+## Lane B follow-up — external handoff reconciliation and B-162 cleanup
+
+The Judge requested this update in Codex session `01a29201-237e-7871-be3e-9792fd1b2401`, line 12798. Lane B checked `features/feature-V1-SM05` at `ac4d36f947adeb3e0d001cfe2a00591b67e298a5` on 2026-12-23. This updates the two deferred comparisons in the preceding table. It leaves Lane A's frozen r3 answer intact.
+
+### Five comparisons complete
+
+Lane B matched each external file to the SHA-256 in its annotation. Each commit appended one Lane B cross-reference to one file. GitHub received the two batches in order, `bf707e8..358153a` and `358153a..ac4d36f`. All receiver answers and the [historical C-series files](../v1/V1-DECISION-REGISTER.md#L31460) stayed unchanged.
+
+| External copy | Filed result and commit | Finding |
+|---|---|---|
+| B-139 | [B-139](B-139-sm05-cross-reference-and-version-drift-review.md#L380) `cdd76df` | B-138 already raised the individual backlog assessment gap. The annotation links the four proposals to their dispositions. D-266 retained one independent verification field. |
+| B-144 | [B-144](B-144-route-c-handoff-state-after-d305.md#L70) `358153a` | Lane B reviewed the C-006 proposal in two passes. D-305 supplied the missing binary dates. The filed verification still covers the dated C-005 correction. |
+| C-006 | [B-144](B-144-route-c-handoff-state-after-d305.md#L91) `e1be408` | The external copy credits both proposal reviews. D-309 records the separate B-143 re-examination and Route C Level 2 review. |
+| C-008 | [B-147](B-147-sv2-u02-combined-report-and-c008-review.md#L145) `fdea072` | No review text was missing. The extra acknowledgement and final line break add no receiver evidence. The per-file limit did not establish rule discovery. |
+| C-009 | [B-148](B-148-sv2-u02-remediation-decision-triage.md#L75) `ac4d36f` | C-008 absorbed the withdrawn proposal. The filed C-009 reviewed B-148. The 7,958 lost bytes included shared instructions and the Codex tail. |
+
+### B-162 evidence still outside the feature branch
+
+The three groups below map to **1,234 distinct candidate paths** under `docs/handoff/artifacts/B-162/`. The count excludes duplicate work copies and the [15 artifacts already delivered](B-162-consolidated-findings-and-delivery-controls.md#L3502). It grants no import authority. External paths below start at `C:/CoWork/outputs/`.
+
+| Group | Evidence and gap | Next action and owner |
+|---|---|---|
+| C1 custody, 18 paths | `b162-c1-custody-release-r2-7f4efa2/RELEASE-SHEET.md` supersedes r1. Both payloads contain the same 18 files, 76,684 bytes. The draft uses an earlier parent. | Lane A must recheck the copy map, parent and reviewer access before requesting a separate Judge release. Keep P1 and Task 2 r5 separate. |
+| Early handover, 8 paths | `B162-SUITE-PREP-R1` and `B162-SUITE-REPAIR-R2` through `R8` each hold one `attempt.md` in their worktree. See `receipts/stdout.tap` and `receipts/exit.txt` in `B162-SUITE-TEST-R7-01` (151/154 passed, exit 1) and `B162-SUITE-TEST-R8-01` (154/154 passed, exit 0). | Lane A must link each preparation record to its revision and applicable receipts before custody review. Preserve the r7 failures. The r8 result alone grants no acceptance. |
+| Portability, 1,208 paths | `lane-a-evidence-portability-2edd209-4e54628-2026-11-07/ATTEMPT-STATUS.md` records Stop CF-1. The first Q3 command omitted `--work-tree` (see `findings/findings.md`, CF-1). Q3–Q11 and negative tests lack qualifying results. | Preserve the stopped package. Lane A needs separate Judge authority for correction and qualification, including independent access. Keep import held. |
+
+| Scope | Verdict | Follow-up phase |
+|---|---|---|
+| Five comparisons | Approve | Phase 1 comparison complete. Reuse the linked records. This adds no Lane C sign-off. |
+| Duplicate filing or bulk import | Reject | Phase 1 custody review. Preserve the originals. |
+| B-162 custody and delivery controls | Defer | Use [B-136/C06](B-136-multi-lane-governance-canonical-owners-and-state2-gate.md#L25477) and [B-162](B-162-consolidated-findings-and-delivery-controls.md#L3356). Obtain approval for exact destinations and access before transfer. Require independent byte readback before custody acceptance. Keep the D-485 hook gap, A10 and formal acceptance open. B-162 and B-163 stay Open. |
