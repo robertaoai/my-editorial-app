@@ -6,6 +6,7 @@
 - **Blocks:** nothing, reporting only
 - **Status:** Open
 - **Lane A:**
+- **Acknowledged:** at minimum (disposition pending review); raised by Lane B
 - **Verified-By:** — not yet dispositioned; raised by Lane B
 - **Evidence:** Original file hashes and Git comparison below, [D-479](../v1/V1-DECISION-REGISTER.md#L31499), [D-489](../v1/V1-DECISION-REGISTER.md#L31904) and [B-162](B-162-consolidated-findings-and-delivery-controls.md#L4911).
 - **Verified-At-Commit:** 410e3e4086d866ca9654bef2cc1b5fb2904d2896
