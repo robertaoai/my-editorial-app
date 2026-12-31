@@ -1,8 +1,8 @@
 // Jev System One CLI (`D-259`). See `lib.mjs` for what a receipt does and does not mean.
 //
-//   bun run jev readiness  --manifest scripts/jev/manifests/V1-SM05.json [--out <receipt.json>]
-//   bun run jev completion --manifest scripts/jev/manifests/V1-SM05.json --evidence <evidence.json> [--out <receipt.json>]
-//   bun run jev pins       --manifest scripts/jev/manifests/V1-SM05.json
+//   bun run jev readiness  --manifest scripts/jev/manifests/V1-SM07.json [--out <receipt.json>]
+//   bun run jev completion --manifest scripts/jev/manifests/V1-SM07.json --evidence <evidence.json> [--out <receipt.json>]
+//   bun run jev pins       --manifest scripts/jev/manifests/V1-SM07.json
 //
 // Exit 0 only when every deterministic rule holds. Only failures are printed in
 // full; the receipt carries every result.

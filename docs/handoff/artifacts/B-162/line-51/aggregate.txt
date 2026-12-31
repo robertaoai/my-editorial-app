@@ -1,0 +1,18 @@
+C:\Users\rober_24syk4j\.codex\sessions\2026\12\15\rollout-2026-12-15T00-14-00-01a27555-1799-7722-92a6-ce57f968592f.jsonl
+rollout_lines 50
+C:\Users\rober_24syk4j\.codex\sessions\2026\12\15\rollout-2026-12-15T00-14-00-01a27555-1799-7722-92a6-ce57f968592f.jsonl:9
+record_bytes 1956 hash_matches 0 user_text_matches 1 call_output_matches 0 output_bytes 0
+C:\Users\rober_24syk4j\.codex\sessions\2026\12\15\rollout-2026-12-15T00-14-00-01a27555-1799-7722-92a6-ce57f968592f.jsonl:10
+record_bytes 1641 hash_matches 0 user_text_matches 1 call_output_matches 0 output_bytes 0
+C:\Users\rober_24syk4j\.codex\sessions\2026\12\15\rollout-2026-12-15T00-14-00-01a27555-1799-7722-92a6-ce57f968592f.jsonl:20
+record_bytes 6772 hash_matches 1 user_text_matches 0 call_output_matches 0 output_bytes 0
+C:\Users\rober_24syk4j\.codex\sessions\2026\12\15\rollout-2026-12-15T00-14-00-01a27555-1799-7722-92a6-ce57f968592f.jsonl:25
+record_bytes 1909 hash_matches 1 user_text_matches 0 call_output_matches 1 output_bytes 0
+C:\Users\rober_24syk4j\.codex\sessions\2026\12\15\rollout-2026-12-15T00-14-00-01a27555-1799-7722-92a6-ce57f968592f.jsonl:35
+record_bytes 301450 hash_matches 0 user_text_matches 1 call_output_matches 0 output_bytes 0
+C:\Users\rober_24syk4j\.codex\sessions\2026\12\15\rollout-2026-12-15T00-14-00-01a27555-1799-7722-92a6-ce57f968592f.jsonl:41
+record_bytes 1981 hash_matches 1 user_text_matches 0 call_output_matches 0 output_bytes 0
+C:\Users\rober_24syk4j\.codex\sessions\2026\12\15\rollout-2026-12-15T00-14-00-01a27555-1799-7722-92a6-ce57f968592f.jsonl:43
+record_bytes 3515 hash_matches 1 user_text_matches 0 call_output_matches 0 output_bytes 0
+C:\Users\rober_24syk4j\.codex\sessions\2026\12\15\rollout-2026-12-15T00-14-00-01a27555-1799-7722-92a6-ce57f968592f.jsonl:48
+record_bytes 1760 hash_matches 1 user_text_matches 1 call_output_matches 0 output_bytes 0

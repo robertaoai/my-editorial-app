@@ -213,7 +213,7 @@ Business Charter  ── NOT SUPPLIED (FB-07) ──▶ PRD.md  (customer, ancho
 > are `V1-SM05` (`MMF-V1-CORE`) and `V1-SM06` (`MMF-V1-USABLE`), both `Not started`. The qualified
 > destinations are also recorded in `V1-BUILD-SPEC.md` §1 and `Modular_PRD.md` §8.1.
 
-### 6.1 `V1-SM05`/`V1-SM06` row-level journey — DoR draft, not construction authorization `[V1]` (`D-232`, `B-117`)
+### 6.1 V1 slot row-level journey — DoR draft, not construction authorization `[V1]` (`D-232`, `B-117`; re-slotted `D-479`)
 
 **Source of record for the route/accountability facts below:** `docs/governance/factory-route-operation-crosswalk.md`
 Sheet 1 — `ROUTE-PROD-1`: `ROLE-REPORTER` = R, `ROLE-DESK-EDITOR` = A, verified. **`ROLE-DESK-EDITOR`
@@ -223,17 +223,27 @@ here.
 
 | Step | Business route/accountability | Gate executor (target) | CR/FR/AC anchor | Slot | Evidence contract |
 |---:|---|---|---|---|---|
-| 1 | Chief Editor prepares the source package outside the system | No transition | `CR-09`; `FR-15`/`AC-23` (`SM05-N1`); `AC-02` | `V1-SM05` | Manual record accepted by the UI — precondition for step 2 |
-| 2a | `ROUTE-PROD-1` fixed for `V1-SM05` (no route chooser); Sheet 1 records Reporter `R`, Desk Editor `A` | Senior Journalist emits `EW`-start; no gate advances (`B-071` Round 56) | `CR-10` (route context, not itself an FR) | `V1-SM05` | **`UJ1` resolved** — order is: accepted manual record → Senior Journalist `EW` → `OP-PITCH` route classification → T1. Chief Editor does not execute `EW`/T1; Senior Journalist trigger does not complete T1 |
-| 2b | `OP-PITCH` records and completes the Route-1 classification | `OP-PITCH`'s own completion evidence; `EW` is its **entry trigger**, not the other way round (`factory-route-operation-crosswalk.md` §3.2 stage table) | `CR-10` | `V1-SM05` | Logged pitch: topic, trend signal, route classification — precedes T1. **`OP-PITCH`'s executor is resolved for Route-1**: Reporter, per the business judgment stage that selects it (`factory-route-operation-crosswalk.md` §4.1, `D-233`) — Sheet 2's source multi-`R` row is preserved, not overwritten |
-| 3 | Reporter performs the responsible intake work | Reporter executes `transition:T1` (target); `V1-SM05` records `business:T1` only | `FR-15`/`AC-23` (`SM05-N2`); `FR-01` is the transition target, not this slice's acceptance (`D-261`) | `V1-SM05` (business record) | — |
-| 4 | Desk Editor remains route-accountable; not a gate executor | Investigator executes `transition:T2`/`T3` (target); `V1-SM05` records `business:T2`/`T3` only | `FR-15`/`AC-23` (`SM05-N3`/`SM05-N4`); `FR-02` is the transition target only (`D-261`) | `V1-SM05` (business record) | — |
-| 5 | Route accountability unchanged | Journalist executes `transition:T4` (target); `V1-SM05` records `business:T4` only | `FR-15`/`AC-23` (`SM05-N5`); `FR-03` is the transition target only (`D-261`) | `V1-SM05` (business record) | — |
-| 6 | Desk Editor `A` remains distinct from the T5 reviewer | Chief Editorial Desk executes `transition:T5` (target, held `D-171`); `V1-SM05` records the `business:T5` ranking and routing record only | `FR-15`/`AC-23` (`SM05-N6`), `AC-25` for the display; `FR-04` display provenance only (`D-261`); `FR-04a`/`AC-05a`/`AC-06a` held (`D-260`) | `V1-SM05` (business record) | **`UJ2` resolved** — observable evidence is the work-order/route record's audit projection (`route_id`, `raci_scope=factory_route`, route `R`, route `A`), append-only; not a gate, button, or T5-style sign-off. `OP-FINAL-SIGNOFF`'s accepted A-only contract (`D-233`, `factory-route-operation-crosswalk.md` §4.1) is separate from this route-accountability evidence and does not backfill it |
-| 7 | Human Chief Editor is the final judgment owner, not Sheet 1's Desk Editor | Chief Editor executes `transition:T6` (target) | `FR-04`, `CR-12` | **Held — `D-171`** (`D-260`); no packet named | — |
-| 8 | Same route/accountability record persists through correction | Revision returns only the affected `business:T*` scope | `FR-15`/`AC-24` (`SM05-RV1`/`SM05-RV2`); `CR-11` context only (`D-261`) — `FR-07`/`AC-11`/`AC-12` (transition-row audit) move with the transition increment (`D-260`) | `V1-SM05` (business record) | — |
-| 9 | Route completion visible on the board | Board reads state/topic/category/audit | `CR-13`, `FR-08`, `AC-13` | `V1-SM06` | — |
-| 10 | Publication delivery does not redefine editorial accountability | Approved content becomes `ManualReady` | `CR-12`, `FR-09`/`FR-10`, `AC-14`–`AC-16` | `V1-SM06` | — |
+| 1 | Chief Editor prepares the source package outside the system | No transition | `CR-09`; `FR-15`/`AC-23` (`SM05-N1`); `AC-02` | `V1-SM05` (log, `FR-01`/`AC-02`); `V1-SM07` (`FR-15` record) | Manual record accepted by the UI — precondition for step 2 |
+| 2a | `ROUTE-PROD-1` fixed for `V1-SM05` and `V1-SM07` (no route chooser); Sheet 1 records Reporter `R`, Desk Editor `A` | Senior Journalist emits `EW`-start; no gate advances (`B-071` Round 56) | `CR-10` (route context, not itself an FR) | `V1-SM05`; `V1-SM07` | **`UJ1` resolved** — order is: accepted manual record → Senior Journalist `EW` → `OP-PITCH` route classification → T1. Chief Editor does not execute `EW`/T1; Senior Journalist trigger does not complete T1 |
+| 2b | `OP-PITCH` records and completes the Route-1 classification | `OP-PITCH`'s own completion evidence; `EW` is its **entry trigger**, not the other way round (`factory-route-operation-crosswalk.md` §3.2 stage table) | `CR-10` | `V1-SM07` | Logged pitch: topic, trend signal, route classification — precedes T1. **`OP-PITCH`'s executor is resolved for Route-1**: Reporter, per the business judgment stage that selects it (`factory-route-operation-crosswalk.md` §4.1, `D-233`) — Sheet 2's source multi-`R` row is preserved, not overwritten |
+| 3 | Reporter performs the responsible intake work | On `ROUTE-PROD-1`, Reporter executes `EG1` in `V1-SM05` (selected, `D-479` item 5; held under `D-171` for other routes); `V1-SM07` records `business:T1` only | `FR-15`/`AC-23` (`SM05-N2`); `FR-01` is the transition target, not this slice's acceptance (`D-261`) | `V1-SM05` (`EG1`); `V1-SM07` (business record) | — |
+| 4 | Desk Editor remains route-accountable; not a gate executor | On `ROUTE-PROD-1`, Investigator executes `EG2` in `V1-SM05` (selected, `D-479` item 5; held under `D-171` for other routes); `V1-SM07` records `business:T2`/`T3` only | `FR-15`/`AC-23` (`SM05-N3`/`SM05-N4`); `FR-02` is the transition target only (`D-261`) | `V1-SM05` (`EG2`); `V1-SM07` (business record) | — |
+| 5 | Route accountability unchanged | On `ROUTE-PROD-1`, Journalist executes `EG3` in `V1-SM05` (selected, `D-479` item 5; held under `D-171` for other routes); `V1-SM07` records `business:T4` only | `FR-15`/`AC-23` (`SM05-N5`); `FR-03` is the transition target only (`D-261`) | `V1-SM05` (`EG3`); `V1-SM07` (business record) | — |
+| 6 | Desk Editor `A` remains distinct from the T5 reviewer | On `ROUTE-PROD-1`, Chief Editorial Desk alone executes `EG4` in `V1-SM05` (selected, `D-479` item 5); held under `D-171` for other routes; `V1-SM07` records the `business:T5` ranking and routing record only | `FR-15`/`AC-23` (`SM05-N6`), `AC-25` for the display; `FR-04` display provenance only (`D-261`); `FR-04a`/`AC-05a`/`AC-06a` selected for `ROUTE-PROD-1` in `V1-SM05` (`D-479` item 5; earlier held, `D-260`) | `V1-SM05` (`EG4`, `ROUTE-PROD-1`); `V1-SM07` (business record) | **`UJ2` resolved** — observable evidence is the work-order/route record's audit projection (`route_id`, `raci_scope=factory_route`, route `R`, route `A`), append-only; not a gate, button, or T5-style sign-off. `OP-FINAL-SIGNOFF`'s accepted A-only contract (`D-233`, `factory-route-operation-crosswalk.md` §4.1) is separate from this route-accountability evidence and does not backfill it |
+| 7 | Human Chief Editor is the final judgment owner, not Sheet 1's Desk Editor | On `ROUTE-PROD-1`, the Chief Editor executes `EG5`, human only, with the blind order, in `V1-SM05` (selected, `D-479` item 5); held under `D-171` for other routes | `FR-04`, `CR-12` | `V1-SM05` (`EG5`, `ROUTE-PROD-1`, `D-479` item 5); other routes held (`D-171`) | — |
+| 8 | Same route/accountability record persists through correction | Revision returns only the affected `business:T*` scope | `FR-15`/`AC-24` (`SM05-RV1`/`SM05-RV2`); `CR-11` context only (`D-261`) — `FR-07`/`AC-11`/`AC-12` (transition-row audit) move with the transition increment (`D-260`) | `V1-SM07` (business record); `V1-SM05` (return with reason, `FR-06`/`FR-07`) | — |
+| 9 | Route completion visible on the board | Board reads state/topic/category/audit | `CR-13`, `FR-08`, `AC-13` | `V1-SM05` (board, state); `V1-SM06` (topic and category filters, audit view) | — |
+| 10 | Publication delivery does not redefine editorial accountability | Delivery: after the `EG5` final decision, the LinkedIn target becomes eligible for `ManualReady` (sole requester `ROLE-SENIOR-JOURNALIST`); the Chief Editor then confirms the live LinkedIn URL (`D-479` item 7) | `CR-12`, `FR-09`/`FR-10`, `AC-14`–`AC-16` | `V1-SM06` (Delivery) | — |
+
+**Re-slot — `D-479` item 6 (decided 2026-11-07).** The Slot column follows the five-slot binding. The retained CORE
+evidence — the business-record rows (`FR-15`, the `SM05-*` scenarios) — belongs to `V1-SM07`. The selected
+`ROUTE-PROD-1` pipeline — `EG1` to `EG5`, with `EG4` the Chief Editorial Desk alone and `EG5` the Chief Editor, human
+only — belongs to `V1-SM05` (items 5 and 6); every other route stays held under `D-171`. The board reads state in
+`V1-SM05` and filters by topic and category in `V1-SM06`. Delivery is `V1-SM06`: the LinkedIn target becomes eligible
+for `ManualReady` after the `EG5` final decision, then the Chief Editor confirms the live LinkedIn URL (item 7). In
+the dated paragraphs and tables below, `V1-SM05` means the `FR-15` evidence slice, now `V1-SM07`, and `V1-SM06` means
+board and `ManualReady`; their quotation of step 10 ("Approved content becomes `ManualReady`") is the wording before
+this re-slot. `Modular_PRD.md` §9 is unchanged.
 
 **Option A — `D-260`, 2026-09-24 (Judge).** Rows 3–8 previously assigned technical gate execution to `V1-SM05`,
 contradicting §6.3's statement that the slice claims no `transition:T*` execution. They now say what `V1-SM05`
@@ -277,6 +287,13 @@ assignment): `OP-PITCH`/`OP-DRAFT` have a decided, Route-1-scoped application-se
 SIGNOFF` has an **accepted** A-only execution contract (same §4.1). `OP-COPY-EDIT` is the one Sheet 2
 operation already `VERIFIED` and unaffected.
 
+**`[V1]` Dated current-state pointer, 2026-09-26 (`D-267`, from `docs/handoff/B-139` G2).** The `DOR-R1`–`DOR-R6`
+reference above is history. `D-259` added `DOR-R7` (the Jev System One readiness receipt), so `V1-SM05`'s pre-selection
+readiness is `DOR-R1`–`DOR-R7`, all checked (`D-259`–`D-261`). That completed handoff validation is now the Gate 1A
+attempt `SV-001` (`D-264`, `D-266`), not a feature DoR/DoD. `V1-SM05`'s normal/revision journey and data flow have one
+visual owner: storyboard Panel A11, accepted by `D-259`. Panel A10 keeps its stated scope, the `ManualReady` normal,
+refusal and replay sequence; it is not the whole `V1-SM06` journey.
+
 **Forward engineering:** a customer want becomes an objective, a story, a requirement, a sprint, a test.
 **Backward engineering:** a failing test resolves to a requirement, to a story, to a customer sentence with a verifiable hash — even years later, and even if nobody involved is still on the project.
 
@@ -293,7 +310,9 @@ namespace is split below into gate and non-gate rows — an earlier pass here gr
 | Namespace | Meaning | Source | Example |
 |---|---|---|---|
 | `business:T1`–`T5` | The Chief Editor's newsroom judgment stages — each selects a contextual role, which then executes that stage's applicable Sheet 2 operations (§6.1 above; `factory-route-operation-crosswalk.md` §4.1) | Chief Editor's own business narrative | `business:T1` = Reporter stage |
-| `transition:T1`–`T6`, `EG1`–`EG5` | Judgment gates — editorial state-changing transitions and their virtual-node executors | `FN-GATES-01-05.md`, `docs/specs/SPECS-TRANSITION-ENFORCEMENT.md` §3 | `transition:T5` = Independent review |
+| `transition:T1`–`T6` | **Held** technical editorial transitions (`D-171`), documented but not V1 scope. *(Split `D-414`, GR-010; until then one row read "`transition:T1`–`T6`, `EG1`–`EG5` — Judgment gates — editorial state-changing transitions and their virtual-node executors".)* | `FN-GATES-01-05.md` §1–§10, `docs/specs/SPECS-TRANSITION-ENFORCEMENT.md` §3 | `transition:T5` = Independent review |
+| `EG1`–`EG5` (§11 nodes) | `decided_target_held` logical nodes mapped to those held technical transitions (`D-171`/`D-179`) | `FN-GATES-01-05.md` §11 | `EG4` = the held `T5` node |
+| V1 `EG` task/evidence record | Records supplied `business:T1`–`T5` stage facts in `V1-SM05`; executes no transition (`D-249`/`D-260`) | `FN-GATES-01-05.md` §4.4–§4.6; `V1-SM05` | `SM05-N6` = the `business:T5` ranking record |
 | `transition:T7`–`T11` | Non-gate transition mechanics — wildcard sources (`T8`/`T9`), a dynamic target (`T8a`), a **non-state-changing** publication event (`T10`), and a conditional rule (`T11`); not all are judgment gates | `docs/specs/SPECS-TRANSITION-ENFORCEMENT.md` §3.1 | `transition:T10` = publication-status event, no state change |
 | `planning:T1` | An Alpha-Portfolio sprint-readiness item, unrelated to editorial gates | `docs/specs/SPECS-VERIFICATION-APPARATUS.md` | `planning:T1` = precondition for `S0` |
 

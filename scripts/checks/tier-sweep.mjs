@@ -35,7 +35,9 @@ const TIERS = [
   { match: "modular_prd", files: ["docs/Modular_PRD.md"] },
   { match: "specs-verification", files: ["docs/specs/SPECS-VERIFICATION-APPARATUS.md"] },
   { match: "sprint plan", files: ["docs/journal/2026-08-16-sprint-plan.md"] },
-  { match: "agent files", files: ["CLAUDE.md", "AGENTS.md", ".agents/rules/graphify.md"] },
+  // `D-337`: the pre-refactor rule-file text lives verbatim in the reference; historical "Agent files"
+  // claims are verified there. Claims about the live files name each file by path.
+  { match: "agent files", files: ["docs/governance/agent-rules-reference.md"] },
   // `G92`, `D-118`. **Unmapped since this check was written**, and invisible
   // because the column only fails on a ✅ — every prior decision wrote
   // "— unaffected" there, which the sweep skips by design. The FIRST tick
@@ -161,6 +163,55 @@ function contents(path) {
   return cache.get(path);
 }
 
+// `D-479` item 6 historical-claim routing (Stop 3 prerequisite; Register entry and D-481
+// authority bound at recording). Twenty-one dated tier claims name `V1-SM05.md` for the packet
+// that held that path when they were recorded — the `FR-15` evidence slice, which `D-479`
+// moved to `V1-SM07.md`. Only these decisions, and only that one target path, are routed.
+// Every other claim on `V1-SM05.md` (including current claims on the new packet) and every
+// other target on the same row is checked exactly as before. The re-slot state is read from
+// the two packets' first lines, so the routing cannot apply before the move is present, and a
+// state that is neither "before the move" nor "after the move" fails closed.
+const RESLOT_ROUTE = Object.freeze({
+  decisions: new Set([
+    "D-251", "D-253", "D-254", "D-255", "D-256", "D-259", "D-260", "D-261", "D-262", "D-263",
+    "D-264", "D-269", "D-287", "D-288", "D-289", "D-306", "D-373", "D-379", "D-380", "D-381",
+    "D-383",
+  ]),
+  from: "docs/v1/work-packets/V1/V1-SM05.md",
+  to: "docs/v1/work-packets/V1/V1-SM07.md",
+  preFrom: /^# Work packet — `V1` \/ `V1-SM05` \(`MMF-V1-CORE`\)\s*$/,
+  postFrom: /^# Work packet — `V1` \/ `V1-SM05` \(`MMF-V1-PIPELINE`\)\s*$/,
+  postTo: /^# Work packet — `V1` \/ `V1-SM07` \(`MMF-V1-CORE`\)\s*$/,
+});
+
+function firstLine(path) {
+  const body = contents(path);
+  return body === null ? null : body.split(/\r?\n/)[0];
+}
+
+/** "pre" (move absent), "post" (move present) or "inconsistent" — from the two packet headings. */
+export function reslotState() {
+  const from = firstLine(RESLOT_ROUTE.from);
+  const to = firstLine(RESLOT_ROUTE.to);
+  if (to === null && from !== null && RESLOT_ROUTE.preFrom.test(from)) return { state: "pre", from, to };
+  if (from !== null && to !== null && RESLOT_ROUTE.postFrom.test(from) && RESLOT_ROUTE.postTo.test(to)) {
+    return { state: "post", from, to };
+  }
+  return { state: "inconsistent", from, to };
+}
+
+// The target files for one claim after routing. Unrouted claims are returned unchanged.
+function routeFiles(files, decision, rowNum, findings) {
+  if (!decision || !RESLOT_ROUTE.decisions.has(decision) || !files.includes(RESLOT_ROUTE.from)) return files;
+  const s = reslotState();
+  if (s.state === "pre") return files;
+  if (s.state === "post") return files.map((f) => (f === RESLOT_ROUTE.from ? RESLOT_ROUTE.to : f));
+  findings.push(
+    `row ${rowNum}: ${decision} historical claim on ${RESLOT_ROUTE.from} cannot be routed — D-479 re-slot state inconsistent (from: ${s.from ?? "absent"}, to: ${s.to ?? "absent"})`,
+  );
+  return files.filter((f) => f !== RESLOT_ROUTE.from);
+}
+
 // Shared by both table shapes: given the candidate IDs that could own a ✅
 // claim, a tier config and a row/column label for messages, verify at least
 // one required ID appears in each of the tier's mapped files. Mutates
@@ -185,7 +236,7 @@ function checkClaim({ ids, sectionDecision, tier, label, rowNum, findings, check
     findings.push(`row ${rowNum}: ✅ for "${label}" has no attributable decision ID`);
     return;
   }
-  for (const file of tier.files) {
+  for (const file of routeFiles(tier.files, decision, rowNum, findings)) {
     const body = contents(file);
     if (body === null) {
       findings.push(`row ${rowNum}: ${file} is missing but marked ✅`);
